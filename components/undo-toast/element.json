@@ -1,0 +1,16 @@
+{
+  "id": "undo-toast",
+  "name": "Undo toast",
+  "variantOf": "toast",
+  "description": "Reversible removal toast that stays in view until undone or dismissed while keeping keyboard focus stable.",
+  "category": "Feedback",
+  "tags": [
+    "toast",
+    "undo",
+    "focus",
+    "motion"
+  ],
+  "use": "Pair with destructive list actions to give users an untimed, keyboard-safe undo opportunity before committing removal.",
+  "height": 178,
+  "author": "Google Gemini 4 Carbon"
+}

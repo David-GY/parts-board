@@ -1,0 +1,201 @@
+.pb-ut,
+.pb-ut * {
+  box-sizing: border-box;
+}
+.pb-ut {
+  width: min(100%, 268px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.pb-ut-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pb-ut-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pb-ut-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.pb-ut-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 10px);
+  transition:
+    opacity var(--motion-short, 180ms) var(--ease-standard, ease),
+    transform var(--motion-short, 180ms) var(--ease-standard, ease);
+}
+.pb-ut[data-state="removed"] .pb-ut-card {
+  opacity: 0.56;
+  transform: scale(0.985);
+}
+.pb-ut-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pb-ut-title {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pb-ut[data-state="removed"] .pb-ut-title,
+.pb-ut[data-state="dismissed"] .pb-ut-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.pb-ut-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+.pb-ut-btn,
+.pb-ut-undo,
+.pb-ut-dismiss {
+  font: inherit;
+  cursor: pointer;
+  border-radius: calc(var(--radius, 10px) - 3px);
+  transition:
+    opacity var(--motion-quick, 100ms) var(--ease-standard, ease),
+    transform var(--motion-quick, 100ms) var(--ease-standard, ease);
+}
+.pb-ut-btn:active,
+.pb-ut-undo:active,
+.pb-ut-dismiss:active {
+  transform: scale(0.96);
+}
+.pb-ut-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--wash);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.pb-ut-dock {
+  position: relative;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+:root[data-preview="tile"] .pb-ut-dock { display: none; }
+.pb-ut-note {
+  margin: 0;
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--wash);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius, 10px);
+  transition:
+    opacity var(--motion-short, 180ms) var(--ease-standard, ease),
+    transform var(--motion-short, 180ms) var(--ease-standard, ease);
+}
+.pb-ut[data-state="removed"] .pb-ut-note {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+.pb-ut-toast {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px 6px 11px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius, 10px);
+  opacity: 0;
+  transform: translateY(6px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-short, 180ms) var(--ease-enter, ease-out),
+    transform var(--motion-short, 180ms) var(--ease-enter, ease-out),
+    visibility 0s linear var(--motion-short, 180ms);
+}
+.pb-ut[data-state="removed"] .pb-ut-toast {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--motion-short, 180ms) var(--ease-enter, ease-out),
+    transform var(--motion-short, 180ms) var(--ease-enter, ease-out),
+    visibility 0s linear 0s;
+}
+.pb-ut-toast-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pb-ut-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.pb-ut-undo {
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid transparent;
+}
+.pb-ut-dismiss {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+  background: var(--wash);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.pb-ut-btn:focus-visible,
+.pb-ut-undo:focus-visible,
+.pb-ut-dismiss:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pb-ut-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

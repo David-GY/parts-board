@@ -25,9 +25,9 @@
   text-overflow: ellipsis;
   cursor: pointer;
   transition:
-    background-color 0.15s,
-    color 0.15s,
-    box-shadow 0.15s;
+    background-color var(--motion-quick) var(--ease-standard),
+    color var(--motion-quick) var(--ease-standard),
+    box-shadow var(--motion-quick) var(--ease-standard);
 }
 .pb-tabs__tab:hover {
   color: var(--ink);
@@ -53,6 +53,12 @@
   color: var(--ink);
   font-size: 13px;
   font-weight: 600;
+}
+.pb-tabs:not([data-ready]) .pb-tabs__panel {
+  animation: none;
+}
+.pb-tabs__panel:not([hidden]) {
+  animation: pb-enter var(--motion-short) var(--ease-enter);
 }
 @media (prefers-reduced-motion: reduce) {
   .pb-tabs__tab {

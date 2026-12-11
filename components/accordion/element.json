@@ -6,7 +6,8 @@
   "tags": [
     "accordion",
     "details",
-    "disclosure"
+    "disclosure",
+    "motion"
   ],
   "height": 210,
   "use": "Group short answers or settings sections so only one expands at a time.",

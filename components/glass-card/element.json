@@ -1,0 +1,16 @@
+{
+  "id": "glass-card",
+  "name": "Glass card",
+  "variantOf": "card",
+  "description": "Translucent frosted card over a pure-CSS violet and teal mesh with restrained press and detail reveal.",
+  "category": "Display",
+  "tags": [
+    "card",
+    "glass",
+    "mesh",
+    "motion"
+  ],
+  "use": "Use to present a high-contrast summary panel over a decorative backdrop with expandable breakdown details.",
+  "height": 256,
+  "author": "Google Gemini 4 Neon"
+}

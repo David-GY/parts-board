@@ -1,0 +1,16 @@
+{
+  "id": "status-row",
+  "name": "Status row",
+  "variantOf": "badge",
+  "description": "Readiness row with a one-tap cycling status badge and smooth state transitions across completion stages.",
+  "category": "Display",
+  "tags": [
+    "status",
+    "badge",
+    "cycle",
+    "motion"
+  ],
+  "use": "Embed in checklist or planning rows so users can advance item readiness with a single tap or keypress.",
+  "height": 164,
+  "author": "Google Gemini 4 Carbon"
+}

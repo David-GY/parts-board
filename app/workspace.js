@@ -11,6 +11,13 @@
     Feedback: { icon: 'bell', color: '#c77b32' },
   };
   const storageKey = 'parts-board.workspace.v1';
+  const firstCatalogIds = [
+    'accordion', 'avatar', 'badge', 'breadcrumbs', 'button', 'card', 'checkbox',
+    'data-table', 'dialog', 'dropdown-menu', 'empty-state', 'icon-button',
+    'inline-alert', 'metric', 'pagination', 'progress', 'radio-group',
+    'segmented-control', 'select-menu', 'skeleton', 'tabs', 'text-input', 'toast',
+    'toggle', 'tooltip',
+  ];
   const blankWorkspace = () => ({
     overrides: {},
     removed: [],
@@ -18,6 +25,7 @@
     order: [],
     view: 'board',
     zoom: 100,
+    reduceMotion: false,
   });
 
   function text(value, limit) {
@@ -30,6 +38,7 @@
 
   function normalizeEntry(entry) {
     if (!entry || !validId(entry.id) || !Object.hasOwn(categories, entry.category) ||
+        (entry.variantOf != null && (!validId(entry.variantOf) || entry.variantOf === entry.id)) ||
         !text(entry.name, 80)?.trim() || !text(entry.html, 200000)?.trim() ||
         text(entry.css, 200000) === null || text(entry.js, 200000) === null ||
         text(entry.description, 240) === null || text(entry.use, 420) === null ||
@@ -51,6 +60,7 @@
       use: entry.use.trim(),
       author: entry.author,
       editedAt: Number.isFinite(entry.editedAt) ? entry.editedAt : 0,
+      ...(entry.variantOf ? { variantOf: entry.variantOf } : {}),
     };
   }
 
@@ -61,6 +71,7 @@
     order: ids(value.order),
     view: value.view === 'list' ? 'list' : 'board',
     zoom: zoomSteps.includes(value.zoom) ? value.zoom : 100,
+    reduceMotion: value.reduceMotion === true,
   });
 
   function read() {
@@ -93,30 +104,35 @@
   function makeBackup(state) {
     return JSON.stringify({
       format: 'parts-board',
-      version: 1,
+      version: 2,
+      catalogIds: [...existing.keys()],
       elements: elements(state),
       ...preferences(state),
     }, null, 2) + '\n';
   }
 
   function fromBackup(data) {
-    if (!data || data.format !== 'parts-board' || data.version !== 1 ||
+    if (!data || data.format !== 'parts-board' || ![1, 2].includes(data.version) ||
         !Array.isArray(data.elements) || data.elements.length > 2000) {
-      throw new Error('Choose a Parts Board backup in version 1 format.');
+      throw new Error('Choose a Parts Board backup in version 1 or 2 format.');
     }
+    if (data.version === 2 && (!Array.isArray(data.catalogIds) || !data.catalogIds.every(validId))) {
+      throw new Error('The backup is missing its catalog IDs.');
+    }
+    const baseline = data.version === 1 ? firstCatalogIds : data.catalogIds;
     const entries = data.elements.map(normalizeEntry);
     const imported = new Set(entries.map((entry) => entry.id));
     if (imported.size !== entries.length) throw new Error('This backup repeats an element ID.');
     const overrides = {};
     for (const entry of entries) {
       const original = existing.get(entry.id);
-      if (!original || Object.keys(original).some((key) => JSON.stringify(entry[key]) !== JSON.stringify(original[key])) || entry.editedAt) {
+      if (!original || entry.editedAt || entry.author !== original.author) {
         Object.defineProperty(overrides, entry.id, { value: entry, enumerable: true, writable: true, configurable: true });
       }
     }
     return {
       overrides,
-      removed: [...existing.keys()].filter((id) => !imported.has(id)),
+      removed: baseline.filter((id) => existing.has(id) && !imported.has(id)),
       ...preferences(data),
     };
   }
@@ -125,26 +141,27 @@
   const escape = (value) => String(value).replace(/[&<>"']/g, (character) => entities[character]);
   const protect = (source, tag) => source.replace(new RegExp('</' + tag, 'gi'), '<\\/' + tag);
 
-  function documentFor(entry, { theme = 'light', tile = false, preview = false, reportErrors = false } = {}) {
+  function documentFor(entry, { theme = 'light', tile = false, preview = false, reportErrors = false, reduceMotion = false } = {}) {
     const tileScale = entry.height >= 180 ? 0.73 : entry.height > 125 ? 0.83 : 1;
     const head = preview ?
       '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'">\n' : '';
     const diagnostics = reportErrors ?
       '<script>window.addEventListener("error",function(event){if(event.message) parent.postMessage({type:"parts-preview-error",message:event.message},"*");});</script>\n' : '';
     const previewAttributes = tile ? ' data-preview="tile" style="--tile-scale:' + tileScale + '"' : '';
-    return '<!doctype html>\n<html lang="en" data-theme="' + theme + '"' + previewAttributes + '>\n<head>\n' +
+    return '<!doctype html>\n<html lang="en" data-theme="' + theme + '"' +
+      (reduceMotion ? ' data-motion="reduced"' : '') + previewAttributes + '>\n<head>\n' +
       '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
       head + diagnostics + '<title>' + escape(entry.name) + '</title>\n<style>\n' + tokens.trim() + '\n\n' +
       protect(entry.css, 'style') + '\n</style>\n</head>\n<body>\n<main class="specimen">\n' +
       entry.html + '\n</main>' + (entry.js.trim() ? '\n<script>\n' + protect(entry.js, 'script') + '\n</script>' : '') + '\n</body>\n</html>\n';
   }
 
-  function frameFor(entry, { tile = false, theme = 'light', reportErrors = false } = {}) {
+  function frameFor(entry, { tile = false, theme = 'light', reportErrors = false, reduceMotion = false } = {}) {
     const frame = document.createElement('iframe');
     frame.title = entry.name + ' preview';
     frame.setAttribute('sandbox', 'allow-scripts');
     frame.referrerPolicy = 'no-referrer';
-    frame.srcdoc = documentFor(entry, { tile, theme, preview: true, reportErrors });
+    frame.srcdoc = documentFor(entry, { tile, theme, preview: true, reportErrors, reduceMotion });
     if (tile) {
       frame.loading = 'lazy';
       frame.tabIndex = -1;

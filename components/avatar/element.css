@@ -27,8 +27,8 @@
   user-select: none;
   cursor: default;
   transition:
-    transform 140ms ease,
-    box-shadow 140ms ease;
+    transform var(--motion-short) var(--ease-standard),
+    box-shadow var(--motion-short) var(--ease-standard);
 }
 .pb-avatar + .pb-avatar {
   margin-left: -10px;

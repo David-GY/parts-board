@@ -6,7 +6,8 @@
   "tags": [
     "action",
     "control",
-    "form"
+    "form",
+    "motion"
   ],
   "use": "Use a primary button for the main action and a secondary button for an alternative such as Cancel.",
   "height": 120,

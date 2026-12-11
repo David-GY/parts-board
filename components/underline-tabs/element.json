@@ -1,0 +1,17 @@
+{
+  "id": "underline-tabs",
+  "name": "Underline tabs",
+  "variantOf": "tabs",
+  "description": "Category tabs for a collection tracker. An accent underline slides to the active tab and its panel switches in place.",
+  "category": "Navigation",
+  "tags": [
+    "tabs",
+    "navigation",
+    "underline",
+    "keyboard",
+    "motion"
+  ],
+  "use": "Use it to switch between sibling categories of content. Rename the tabs and keep each tab's aria-controls matched to its panel id.",
+  "height": 230,
+  "author": "Anthropic Claude Opus 5.5"
+}

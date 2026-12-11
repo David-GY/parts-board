@@ -6,7 +6,8 @@
   "tags": [
     "menu",
     "dropdown",
-    "keyboard"
+    "keyboard",
+    "motion"
   ],
   "height": 200,
   "use": "Offer a short list of sort or action choices behind one compact trigger button.",

@@ -6,7 +6,8 @@
   "tags": [
     "tabs",
     "aria",
-    "keyboard"
+    "keyboard",
+    "motion"
   ],
   "height": 150,
   "use": "Switch between related views of one item without leaving the page.",

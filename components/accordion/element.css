@@ -20,8 +20,8 @@
   list-style: none;
   cursor: pointer;
   transition:
-    background-color 0.15s,
-    color 0.15s;
+    background-color var(--motion-quick) var(--ease-standard),
+    color var(--motion-quick) var(--ease-standard);
 }
 .pb-acc__summary::-webkit-details-marker {
   display: none;
@@ -35,7 +35,7 @@
   border-right: 1.5px solid var(--muted);
   border-bottom: 1.5px solid var(--muted);
   transform: rotate(45deg);
-  transition: transform 0.2s;
+  transition: transform var(--motion-short) var(--ease-standard);
 }
 .pb-acc__summary:hover {
   background: var(--wash);
@@ -57,6 +57,9 @@
   color: var(--muted);
   font-size: 12.5px;
   line-height: 1.45;
+}
+.pb-acc__item[open] > .pb-acc__body {
+  animation: pb-enter var(--motion-short) var(--ease-enter);
 }
 @media (prefers-reduced-motion: reduce) {
   .pb-acc__summary,

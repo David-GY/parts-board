@@ -39,7 +39,7 @@
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.14s ease;
+  transition: opacity var(--motion-short) var(--ease-standard);
   z-index: 2;
 }
 .fb-tip::after {

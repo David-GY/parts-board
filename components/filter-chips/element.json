@@ -1,0 +1,16 @@
+{
+  "id": "filter-chips",
+  "name": "Filter chips",
+  "variantOf": "checkbox",
+  "description": "Independent checkbox filter chips with live sample count, active summary, and optional clear action.",
+  "category": "Inputs",
+  "tags": [
+    "checkbox",
+    "filter",
+    "chips",
+    "motion"
+  ],
+  "use": "Use for multi-select collection filtering where independent tags narrow a visible item count.",
+  "height": 200,
+  "author": "Google Gemini 4 Neon"
+}

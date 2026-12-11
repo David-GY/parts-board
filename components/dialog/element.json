@@ -6,7 +6,8 @@
   "tags": [
     "dialog",
     "modal",
-    "confirm"
+    "confirm",
+    "motion"
   ],
   "height": 204,
   "use": "Gate irreversible or layout-altering actions behind an explicit user-initiated confirmation prompt.",

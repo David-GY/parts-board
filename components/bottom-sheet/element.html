@@ -1,0 +1,42 @@
+<div class="sample">
+  <div class="bs" data-bs>
+    <div class="bs-card">
+      <p class="bs-kicker">Sample bill</p>
+      <p class="bs-title">Dinner at Marlo’s</p>
+      <p class="bs-sub">$48.00 · 3 people</p>
+    </div>
+    <button
+      type="button"
+      class="bs-open"
+      aria-haspopup="dialog"
+      aria-controls="bs-sheet-demo"
+    >
+      Quick actions
+    </button>
+    <p class="bs-result" role="status">No action chosen yet.</p>
+    <dialog
+      class="bs-sheet"
+      id="bs-sheet-demo"
+      aria-labelledby="bs-sheet-title"
+      closedby="any"
+    >
+      <div class="bs-form">
+        <span class="bs-grip" aria-hidden="true"></span>
+        <h2 class="bs-heading" id="bs-sheet-title">Dinner at Marlo’s</h2>
+        <p class="bs-hint">Local sample. Choices only update this card.</p>
+        <div class="bs-actions">
+          <button type="button" value="Split evenly">
+            Split evenly <span>$16.00 each</span>
+          </button>
+          <button type="button" value="Split by item">
+            Split by item <span>Assign each dish</span>
+          </button>
+          <button type="button" value="Marked as settled">
+            Mark as settled <span>Sample only</span>
+          </button>
+        </div>
+        <button type="button" class="bs-cancel" value="cancel">Cancel</button>
+      </div>
+    </dialog>
+  </div>
+</div>

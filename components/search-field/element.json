@@ -1,0 +1,16 @@
+{
+  "id": "search-field",
+  "name": "Search field",
+  "variantOf": "text-input",
+  "description": "Compact catalog search field with focus motion, accessible clear button, live filtering, and empty state.",
+  "category": "Inputs",
+  "tags": [
+    "search",
+    "filter",
+    "input",
+    "motion"
+  ],
+  "use": "Place above compact catalogs or reference lists to filter local items inline with full keyboard and clear support.",
+  "height": 248,
+  "author": "Google Gemini 4 Carbon and OpenAI Codex"
+}

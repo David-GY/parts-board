@@ -51,7 +51,7 @@
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
   border-bottom: 5px solid currentColor;
-  transition: transform 140ms ease;
+  transition: transform var(--motion-short) var(--ease-standard);
 }
 .pb-table th[aria-sort="descending"] .pb-table-arrow {
   transform: rotate(180deg);

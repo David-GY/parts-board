@@ -21,8 +21,8 @@
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(32, 34, 56, 0.06);
   transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
+    border-color var(--motion-quick) var(--ease-standard),
+    box-shadow var(--motion-quick) var(--ease-standard);
 }
 .pb-menu__label {
   min-width: 0;
@@ -47,7 +47,7 @@
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: rotate(45deg);
-  transition: transform 0.15s;
+  transition: transform var(--motion-quick) var(--ease-standard);
 }
 .pb-menu__trigger[aria-expanded="true"] .pb-menu__caret {
   margin-top: 3px;
@@ -72,6 +72,10 @@
 }
 .pb-menu__list[hidden] {
   display: none;
+}
+.pb-menu__list:not([hidden]) {
+  transform-origin: top left;
+  animation: pb-enter var(--motion-short) var(--ease-enter);
 }
 .pb-menu__item {
   display: flex;

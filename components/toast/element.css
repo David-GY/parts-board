@@ -41,6 +41,9 @@
 .fb-toast[hidden] {
   display: none;
 }
+.fb-toast:not([hidden]) {
+  animation: pb-enter var(--motion-short) var(--ease-enter);
+}
 .fb-toast__icon {
   flex-shrink: 0;
   color: var(--success);

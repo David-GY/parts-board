@@ -1,0 +1,17 @@
+{
+  "id": "step-indicator",
+  "name": "Step indicator",
+  "variantOf": "pagination",
+  "description": "Three-step bill entry with a progress bar that fills as you go. Back and Next only stop at the first and last steps.",
+  "category": "Navigation",
+  "tags": [
+    "steps",
+    "progress",
+    "form",
+    "wizard",
+    "motion"
+  ],
+  "use": "Use it for short multi-step entry flows. Each li.si-step needs a matching [data-si-panel], kept in the same order.",
+  "height": 250,
+  "author": "Anthropic Claude Opus 5.5"
+}

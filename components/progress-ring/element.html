@@ -1,0 +1,55 @@
+<div class="sample">
+  <div class="pr-card" data-pr-root data-pr-value="65">
+    <div
+      class="pr-ring-wrap"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="65"
+      aria-label="Sample goal progress"
+      data-pr-bar
+    >
+      <svg
+        class="pr-svg"
+        viewBox="0 0 120 120"
+        width="116"
+        height="116"
+        aria-hidden="true"
+      >
+        <circle class="pr-track" cx="60" cy="60" r="48" pathLength="100" />
+        <circle class="pr-arc" cx="60" cy="60" r="48" pathLength="100" />
+      </svg>
+      <div class="pr-center">
+        <span class="pr-pct" data-pr-pct>65%</span
+        ><span class="pr-sub">Sample goal</span>
+      </div>
+    </div>
+    <div class="pr-controls" role="group" aria-label="Adjust sample progress">
+      <button
+        class="pr-btn"
+        type="button"
+        data-pr-step="-15"
+        aria-label="Decrease progress by 15 percent"
+      >
+        &minus;15%</button
+      ><button
+        class="pr-btn pr-btn-primary"
+        type="button"
+        data-pr-step="15"
+        aria-label="Increase progress by 15 percent"
+      >
+        +15%</button
+      ><button
+        class="pr-btn"
+        type="button"
+        data-pr-set="0"
+        aria-label="Reset progress to 0 percent"
+      >
+        Reset
+      </button>
+    </div>
+    <p class="pr-note" data-pr-note aria-live="polite">
+      $650 of $1,000 local sample
+    </p>
+  </div>
+</div>

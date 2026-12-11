@@ -26,6 +26,7 @@
   border-radius: 12px;
   position: relative;
   background: var(--line);
+  transition: background-color var(--motion-short) var(--ease-standard);
 }
 .pb-switch__track::after {
   content: "";
@@ -37,6 +38,7 @@
   background: white;
   border-radius: 50%;
   box-shadow: 0 1px 2px #15152b35;
+  transition: transform var(--motion-short) var(--ease-standard);
 }
 .pb-switch__input:checked + .pb-switch__track {
   background: var(--accent);

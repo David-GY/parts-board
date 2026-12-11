@@ -13,13 +13,25 @@
   font-size: 12px;
   font-weight: 650;
   line-height: 1.35;
+  transition:
+    transform var(--motion-quick) var(--ease-enter),
+    background-color var(--motion-quick) var(--ease-standard);
+}
+.pb-button:active {
+  transform: scale(0.96);
+}
+:root[data-motion="reduced"] .pb-button:active {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-button:active { transform: none; }
 }
 .pb-button--primary {
   background: var(--accent);
   color: var(--on-accent);
 }
 .pb-button--primary:hover {
-  filter: brightness(0.88);
+  background: var(--accent-hover);
 }
 .pb-button--secondary {
   color: var(--ink);

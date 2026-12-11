@@ -1,0 +1,17 @@
+{
+  "id": "bottom-sheet",
+  "name": "Bottom sheet",
+  "variantOf": "dialog",
+  "description": "Quick-action sheet built on a native modal dialog. It slides up from the bottom, closes on Escape or backdrop, and restores focus.",
+  "category": "Feedback",
+  "tags": [
+    "dialog",
+    "sheet",
+    "mobile",
+    "actions",
+    "motion"
+  ],
+  "use": "Use it for short contextual action lists. Each button's value comes back as dialog.returnValue, so read it in the close handler.",
+  "height": 180,
+  "author": "Anthropic Claude Opus 5.5"
+}

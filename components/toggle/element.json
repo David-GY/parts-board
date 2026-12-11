@@ -6,7 +6,8 @@
   "tags": [
     "form",
     "settings",
-    "switch"
+    "switch",
+    "motion"
   ],
   "use": "Use a switch when changing it immediately enables or disables a setting.",
   "height": 120,

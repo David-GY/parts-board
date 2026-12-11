@@ -1,0 +1,181 @@
+.gc-stage {
+  width: min(100%, 272px);
+  margin: 0 auto;
+  padding: 14px;
+  border-radius: calc(var(--radius) + 6px);
+  background:
+    radial-gradient(
+      circle at 14% 18%,
+      rgba(124, 58, 237, 0.84),
+      transparent 54%
+    ),
+    radial-gradient(
+      circle at 86% 22%,
+      rgba(20, 184, 166, 0.82),
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 74% 88%,
+      rgba(139, 92, 246, 0.78),
+      transparent 56%
+    ),
+    radial-gradient(
+      circle at 20% 84%,
+      rgba(13, 148, 136, 0.8),
+      transparent 54%
+    ),
+    linear-gradient(135deg, #2e1065, #115e59);
+}
+.gc-card {
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid color-mix(in srgb, var(--surface) 50%, var(--line));
+  border-radius: var(--radius);
+  padding: 14px;
+  color: var(--ink);
+  display: grid;
+  gap: 10px;
+  transition: transform var(--motion-short) var(--ease-standard);
+}
+.gc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gc-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gc-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.gc-body {
+  display: grid;
+  gap: 2px;
+}
+.gc-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gc-amount {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.gc-details {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.gc-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  margin: -6px -8px;
+  border-radius: calc(var(--radius) - 4px);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--motion-quick) var(--ease-standard),
+    background-color var(--motion-quick) var(--ease-standard);
+}
+.gc-summary::-webkit-details-marker {
+  display: none;
+}
+.gc-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.gc-summary:active {
+  transform: scale(0.985);
+}
+.gc-chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform var(--motion-short) var(--ease-standard);
+}
+.gc-details[open] .gc-chevron {
+  transform: rotate(180deg);
+}
+.gc-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.gc-details[open] .gc-list {
+  animation: gc-reveal var(--motion-short) var(--ease-enter);
+}
+.gc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.gc-row span:last-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+:root[data-preview="tile"] .gc-stage,
+:root[data-preview="tile"] .gc-card { padding: 7px; }
+:root[data-preview="tile"] .gc-card { gap: 5px; }
+:root[data-preview="tile"] .gc-amount { line-height: 1.15; }
+:root[data-preview="tile"] .gc-details { display: none; }
+@keyframes gc-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .gc-card:hover {
+    transform: translateY(-2px);
+  }
+  :root:not([data-motion="reduced"]) .gc-summary:hover {
+    background: var(--wash);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gc-card:hover,
+  .gc-summary:active {
+    transform: none;
+  }
+  .gc-details[open] .gc-list {
+    animation: none;
+  }
+}
+:root[data-motion="reduced"] .gc-card:hover,
+:root[data-motion="reduced"] .gc-summary:active {
+  transform: none;
+}
+:root[data-motion="reduced"] .gc-details[open] .gc-list {
+  animation: none;
+}

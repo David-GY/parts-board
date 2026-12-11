@@ -6,7 +6,8 @@
   "tags": [
     "toast",
     "notification",
-    "status"
+    "status",
+    "motion"
   ],
   "height": 148,
   "use": "Confirm quick background operations such as clipboard copies or saved snapshots without interrupting focus.",

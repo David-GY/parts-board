@@ -17,8 +17,11 @@
   const sort = byId('sort');
   const sidebar = byId('sidebar');
   const narrowInspector = matchMedia('(max-width: 900px)');
-  const fields = Object.fromEntries(['name', 'category', 'description', 'tags', 'use', 'source'].map((key) => [key, byId('edit-' + key)]));
+  const fields = Object.fromEntries(['name', 'category', 'variantOf', 'description', 'tags', 'use', 'source'].map((key) => [key, byId('edit-' + key)]));
   const languageNames = { html: 'HTML', css: 'CSS', js: 'JavaScript' };
+  const collectionLabels = {
+    all: 'All elements', favorites: 'Favorites', edited: 'Edited elements', variants: 'Variants', motion: 'With motion',
+  };
   const { state: initialState, readable } = read();
 
   let state = initialState;
@@ -59,9 +62,11 @@
     const found = all.filter((entry) => {
       if (collection === 'favorites' && !state.favorites.includes(entry.id)) return false;
       if (collection === 'edited' && !Object.hasOwn(state.overrides, entry.id)) return false;
+      if (collection === 'variants' && !entry.variantOf) return false;
+      if (collection === 'motion' && !entry.tags.includes('motion')) return false;
       if (Object.hasOwn(categories, collection) && entry.category !== collection) return false;
       if (tag && !entry.tags.includes(tag)) return false;
-      const haystack = [entry.name, entry.category, entry.description, entry.use, ...entry.tags].join(' ').toLowerCase();
+      const haystack = [entry.name, entry.category, entry.description, entry.use, entry.variantOf?.replaceAll('-', ' '), ...entry.tags].join(' ').toLowerCase();
       return tokens.every((word) => haystack.includes(word));
     });
     if (sort.value === 'az') found.sort((a, b) => a.name.localeCompare(b.name));
@@ -70,7 +75,7 @@
   }
 
   function scopeName() {
-    return { all: 'All elements', favorites: 'Favorites', edited: 'Edited elements' }[collection] || collection;
+    return collectionLabels[collection] || collection;
   }
 
   function navItem(id, name, glyph, count) {
@@ -83,6 +88,8 @@
     const favorites = new Set(state.favorites);
     byId('collections').innerHTML =
       navItem('all', 'All elements', 'grid', all.length) +
+      navItem('variants', 'Variants', 'variants', all.filter((entry) => entry.variantOf).length) +
+      navItem('motion', 'With motion', 'motion', all.filter((entry) => entry.tags.includes('motion')).length) +
       navItem('favorites', 'Favorites', 'star', all.filter(({ id }) => favorites.has(id)).length) +
       navItem('edited', 'Edited elements', 'pencil', all.filter(({ id }) => Object.hasOwn(state.overrides, id)).length);
     byId('categories').innerHTML = Object.entries(categories).map(([name, item]) =>
@@ -111,7 +118,9 @@
     article.dataset.id = entry.id;
     const isFavorite = favorites.has(entry.id);
     article.innerHTML =
-      '<div class="tile-preview"></div><div class="tile-info"><span class="tile-name">' + escape(entry.name) + '</span>' +
+      '<div class="tile-preview"></div><div class="tile-info"><div class="tile-title"><span class="tile-name" title="' +
+      escape(entry.name) + '">' + escape(entry.name) + '</span>' +
+      (entry.variantOf ? '<span class="tile-variant">Variant</span>' : '') + '</div>' +
       categoryLabel(entry) + '</div><button class="tile-select" type="button" aria-label="Inspect ' + escape(entry.name) +
       '" aria-pressed="false"></button><button class="icon-button tile-star" type="button" aria-pressed="' + isFavorite +
       '" aria-label="Favorite ' + escape(entry.name) + '" title="Favorite ' + escape(entry.name) + '">' + icon('star') + '</button>' +
@@ -164,9 +173,14 @@
 
     byId('empty-board').hidden = shown > 0;
     byId('empty-title').textContent = filtered ? 'No matching elements' :
-      { favorites: 'No favorites yet', edited: 'No edited elements yet' }[collection] || 'No elements here yet';
+      { favorites: 'No favorites yet', edited: 'No edited elements yet', variants: 'No variants yet', motion: 'No animated elements yet' }[collection] || 'No elements here yet';
     byId('empty-message').textContent = filtered ? 'Try a different search or clear the filters.' :
-      { favorites: 'Use the star on any element to save it here.', edited: 'Open an element and save an edit to see it here.' }[collection] || 'Create an element or pick another category.';
+      {
+        favorites: 'Use the star on any element to save it here.',
+        edited: 'Open an element and save an edit to see it here.',
+        variants: 'Use Create variant in an element’s options to add a related design.',
+        motion: 'Elements tagged motion appear here.',
+      }[collection] || 'Create an element or pick another category.';
     if (!keepScroll) canvas.scrollTop = 0;
     renderInspector();
     if (restoreFocus && focusTile) {
@@ -179,6 +193,13 @@
 
   function selectedEntry() {
     return elements(state).find((entry) => entry.id === selectedId);
+  }
+
+  function variantsFor(entry) {
+    const baseId = entry.variantOf || entry.id;
+    const entries = elements(state);
+    const base = entries.find(({ id }) => id === baseId);
+    return [...(base ? [base] : []), ...entries.filter((item) => item.variantOf === baseId)];
   }
 
   function inspectorButton(action, glyph, label, options = '') {
@@ -198,6 +219,7 @@
       return;
     }
     const isFavorite = state.favorites.includes(entry.id);
+    const variants = variantsFor(entry);
     inspectorBody.innerHTML =
       '<div class="inspect-top"><div><span class="inspect-label">Element inspector</span><div class="inspect-identity">' +
       '<span class="inspect-icon">' + icon(categories[entry.category].icon) + '</span><div><h2>' + escape(entry.name) + '</h2>' +
@@ -206,13 +228,17 @@
       '<details class="menu-popover"><summary class="icon-button" aria-label="Element options" title="Element options">' + icon('more') +
       '</summary><div class="menu-items"><button type="button" data-action="download">' + icon('download') +
       'Download HTML</button><button type="button" data-action="duplicate">' + icon('copy') +
-      'Duplicate</button><button type="button" data-action="move-earlier">' + icon('chevron-right') +
+      'Duplicate</button><button type="button" data-action="create-variant">' + icon('variants') +
+      'Create variant</button><button type="button" data-action="move-earlier">' + icon('chevron-right') +
       'Move earlier on board</button><button type="button" data-action="move-later">' + icon('chevron-right') +
       'Move later on board</button><button type="button" data-action="remove">' + icon('trash') +
       'Remove</button></div></details>' + inspectorButton('close', 'x', 'Close inspector') + '</div></div>' +
       '<div class="inspect-tabs" role="group" aria-label="Inspector view">' +
       ['preview', 'code', 'details'].map((tab) => '<button type="button" data-tab="' + tab + '" aria-pressed="' + (tab === inspectorTab) +
         '">' + tab[0].toUpperCase() + tab.slice(1) + '</button>').join('') + '</div>' +
+      (variants.length > 1 ? '<label class="family-picker">Variants<select id="variant-picker">' +
+        variants.map((part) => '<option value="' + escape(part.id) + '"' + (part.id === entry.id ? ' selected' : '') + '>' +
+          escape(part.name + (part.variantOf ? '' : ' (base)')) + '</option>').join('') + '</select></label>' : '') +
       '<div class="inspect-content" id="inspect-content"></div>' +
       '<div class="inspect-footer"><button class="button" type="button" data-action="copy">' + icon('copy') +
       'Copy HTML</button><button class="button primary" type="button" data-action="edit">' + icon('pencil') +
@@ -222,15 +248,17 @@
     const section = (heading, detail) => '<section class="inspect-section"><h3>' + escape(heading) + '</h3>' + detail + '</section>';
     if (inspectorTab === 'preview') {
       content.innerHTML =
-        '<div class="preview-heading"><strong>Live preview</strong>' +
+        '<div class="preview-heading"><strong>Live preview</strong><div class="preview-controls">' +
+        inspectorButton('reset-preview', 'refresh', 'Reset preview') +
+        inspectorButton('motion-pref', 'motion', 'Reduce preview motion', 'aria-pressed="' + Boolean(state.reduceMotion) + '"') +
         inspectorButton('theme', previewTheme === 'light' ? 'moon' : 'sun',
-          previewTheme === 'light' ? 'Show dark preview' : 'Show light preview') + '</div><div class="inspect-preview ' +
+          previewTheme === 'light' ? 'Show dark preview' : 'Show light preview') + '</div></div><div class="inspect-preview ' +
         previewTheme + '" style="--preview-height:' + entry.height + 'px"></div>' +
         '<p class="inspect-description">' + escape(entry.description || 'Add a description in the editor.') + '</p>' +
         '<div class="tags">' + entry.tags.map((tag) => '<button type="button" class="tag" data-tag="' + escape(tag) + '">' +
           escape(tag) + '</button>').join('') + '</div>' +
         (entry.use ? section('When to use', '<p>' + escape(entry.use) + '</p>') : '');
-      content.querySelector('.inspect-preview').append(frameFor(entry, { theme: previewTheme }));
+      content.querySelector('.inspect-preview').append(frameFor(entry, { theme: previewTheme, reduceMotion: state.reduceMotion }));
     } else if (inspectorTab === 'code') {
       content.innerHTML = '<div class="preview-heading"><strong>Standalone HTML</strong>' +
         inspectorButton('download', 'download', 'Download HTML') + '</div><p class="inspect-description">Includes markup, styles, and behavior in one file.</p>' +
@@ -243,6 +271,7 @@
         section('Source', '<p>' + escape(local ? 'Saved in this browser' : entry.author) + '</p>' +
           (local ? '<p>Export a library backup to keep these edits on another device.</p>' :
             '<code>components/' + escape(entry.id) + '/</code>')) +
+        (entry.variantOf ? section('Base element', '<p>' + escape(variants.find(({ id }) => id === entry.variantOf)?.name || entry.variantOf) + '</p>') : '') +
         section('Reuse', '<p>Copy the standalone HTML or use its markup, styles, and behavior in your project.</p>');
     }
     if (activeControl) inspectorBody.querySelector(activeControl)?.focus({ preventScroll: true });
@@ -280,13 +309,15 @@
     return id;
   }
 
-  function showElement(id) {
-    collection = 'all';
+  function showElement(id, { keepFilters = false, keepTab = false } = {}) {
     selectedId = id;
-    search.value = '';
-    tagFilter.value = '';
-    sort.value = 'board';
-    inspectorTab = 'preview';
+    if (!keepFilters) {
+      collection = 'all';
+      search.value = '';
+      tagFilter.value = '';
+      sort.value = 'board';
+    }
+    if (!keepTab) inspectorTab = 'preview';
     inspector.classList.add('open');
     renderBoard({ keepScroll: true, restoreFocus: false });
     const tile = tiles.querySelector('[data-id="' + CSS.escape(id) + '"]');
@@ -309,7 +340,13 @@
     if (!entry) return;
     if (action === 'favorite') toggleFavorite(entry.id);
     if (action === 'edit') openEditor(entry);
+    if (action === 'create-variant') openEditor(entry, { asVariant: true });
     if (action === 'close') closeInspector();
+    if (action === 'reset-preview') renderInspector();
+    if (action === 'motion-pref') {
+      commit({ ...state, reduceMotion: !state.reduceMotion });
+      renderInspector();
+    }
     if (action === 'theme') {
       previewTheme = previewTheme === 'light' ? 'dark' : 'light';
       renderInspector();
@@ -360,9 +397,12 @@
     else tiles.querySelector('.selected .tile-select')?.focus({ preventScroll: true });
   }
 
-  function openEditor(entry = null) {
+  function openEditor(entry = null, { asVariant = false } = {}) {
     editorFocus = document.activeElement;
-    savedDraft = entry ? { ...entry } : {
+    savedDraft = asVariant ? {
+      ...entry, id: '', name: entry.name.slice(0, 72) + ' variant',
+      variantOf: entry.variantOf || entry.id, author: 'User-created',
+    } : entry ? { ...entry } : {
       id: '', name: '', category: 'Actions', description: '', tags: [], use: '',
       html: '<div class="sample">\n  <button class="my-element" type="button">Try it</button>\n</div>',
       css: '.my-element {\n  padding: 8px 14px;\n  border: 1px solid var(--line);\n  border-radius: var(--radius);\n  background: var(--surface);\n  color: var(--ink);\n}',
@@ -371,10 +411,10 @@
     draft = { ...savedDraft };
     draftLanguage = 'html';
     editor.returnValue = '';
-    byId('editor-title').textContent = entry ? 'Edit ' + entry.name : 'New element';
-    byId('editor-path').textContent = entry ? entry.id : 'Add to your library';
+    byId('editor-title').textContent = asVariant ? 'Create variant' : entry ? 'Edit ' + entry.name : 'New element';
+    byId('editor-path').textContent = asVariant ? 'Based on ' + entry.name : entry ? entry.id : 'Add to your library';
     byId('editor-status').textContent = 'Changes save to this browser.';
-    byId('reset-draft').hidden = !entry;
+    byId('reset-draft').hidden = !entry || asVariant;
     populateEditor();
     editor.showModal();
     fields.name.focus();
@@ -382,6 +422,17 @@
 
   function populateEditor() {
     for (const key of ['name', 'category', 'description', 'use']) fields[key].value = draft[key];
+    const entries = elements(state);
+    const hasVariants = entries.some((entry) => entry.variantOf === draft.id);
+    const bases = entries.filter((entry) => !entry.variantOf && entry.id !== draft.id)
+      .sort((a, b) => a.name.localeCompare(b.name));
+    fields.variantOf.disabled = hasVariants;
+    fields.variantOf.replaceChildren(new Option(hasVariants ? 'Base element' : 'Standalone element', ''),
+      ...bases.map((base) => new Option(base.name, base.id)));
+    if (draft.variantOf && !bases.some((base) => base.id === draft.variantOf)) {
+      fields.variantOf.add(new Option(draft.variantOf + ' (unavailable)', draft.variantOf));
+    }
+    fields.variantOf.value = draft.variantOf || '';
     fields.tags.value = draft.tags.join(', ');
     selectLanguage(draftLanguage);
     renderDraft();
@@ -400,7 +451,7 @@
     if (!draft) return;
     byId('draft-error').textContent = '';
     byId('draft-preview').replaceChildren(frameFor(
-      { ...draft, name: draft.name || 'New element' }, { theme: previewTheme, reportErrors: true },
+      { ...draft, name: draft.name || 'New element' }, { theme: previewTheme, reportErrors: true, reduceMotion: state.reduceMotion },
     ));
     byId('draft-preview').classList.toggle('dark', previewTheme === 'dark');
   }
@@ -408,6 +459,7 @@
   function updateDraft() {
     if (!draft) return;
     for (const key of ['name', 'category', 'description', 'use']) draft[key] = fields[key].value.trim();
+    draft.variantOf = fields.variantOf.value || undefined;
     draft.tags = fields.tags.value.split(',').map((tag) => tag.trim()).filter(Boolean);
     draft[draftLanguage] = fields.source.value;
     clearTimeout(draftTimer);
@@ -490,6 +542,13 @@
       tagFilter.value = tagFilter.value === clicked.dataset.tag ? '' : clicked.dataset.tag;
       renderBoard();
     }
+  });
+  inspectorBody.addEventListener('change', (event) => {
+    if (event.target.id !== 'variant-picker') return;
+    const id = event.target.value;
+    const visible = filterResults(elements(state)).some((entry) => entry.id === id);
+    showElement(id, { keepFilters: visible, keepTab: true });
+    byId('variant-picker')?.focus({ preventScroll: true });
   });
   sidebar.addEventListener('click', (event) => {
     const collectionButton = event.target.closest('[data-collection]');

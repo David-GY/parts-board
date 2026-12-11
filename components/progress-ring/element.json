@@ -1,0 +1,16 @@
+{
+  "id": "progress-ring",
+  "name": "Progress ring",
+  "variantOf": "progress",
+  "description": "Circular progress ring with animated SVG stroke, accessible progressbar semantics, and step controls.",
+  "category": "Feedback",
+  "tags": [
+    "progress",
+    "ring",
+    "svg",
+    "motion"
+  ],
+  "use": "Use to visualize goal completion with an SVG ring that stays synchronized with accessible progress attributes.",
+  "height": 232,
+  "author": "Google Gemini 4 Neon"
+}

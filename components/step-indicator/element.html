@@ -1,0 +1,53 @@
+<div class="sample">
+  <div class="si" data-si>
+    <p class="si-status" aria-live="polite">Step 1 of 3: Amount</p>
+    <ol class="si-steps" aria-label="Bill entry progress">
+      <li class="si-step" aria-current="step">
+        <span class="si-dot" aria-hidden="true">1</span
+        ><span class="si-label">Amount</span>
+      </li>
+      <li class="si-step">
+        <span class="si-dot" aria-hidden="true">2</span
+        ><span class="si-label">Split</span>
+      </li>
+      <li class="si-step">
+        <span class="si-dot" aria-hidden="true">3</span
+        ><span class="si-label">Review</span>
+      </li>
+    </ol>
+    <div class="si-panel" data-si-panel>
+      <label class="si-field"
+        ><span>Bill total (USD)</span
+        ><input
+          type="number"
+          min="0"
+          step="0.01"
+          value="48.00"
+          inputmode="decimal"
+          data-si-amount
+      /></label>
+    </div>
+    <div class="si-panel" data-si-panel hidden>
+      <label class="si-field"
+        ><span>Split between</span
+        ><select data-si-people>
+          <option value="2">2 people</option>
+          <option value="3" selected>3 people</option>
+          <option value="4">4 people</option>
+        </select></label
+      >
+    </div>
+    <div class="si-panel" data-si-panel hidden>
+      <p class="si-review">
+        <span>Each pays</span><output data-si-each>$16.00</output>
+      </p>
+      <p class="si-note">Local sample. Nothing is saved or sent.</p>
+    </div>
+    <div class="si-actions">
+      <button type="button" class="si-btn" data-si-back disabled>Back</button
+      ><button type="button" class="si-btn si-primary" data-si-next>
+        Next
+      </button>
+    </div>
+  </div>
+</div>

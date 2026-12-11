@@ -39,6 +39,9 @@
 .fb-dialog::backdrop {
   background: rgba(32, 34, 56, 0.34);
 }
+.fb-dialog[open] {
+  animation: pb-enter var(--motion-medium) var(--ease-enter);
+}
 .fb-dialog__panel {
   padding: 13px 14px;
 }
