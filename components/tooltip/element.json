@@ -1,0 +1,14 @@
+{
+  "id": "tooltip",
+  "name": "Tooltip",
+  "description": "Compact hover and keyboard-focusable hint bubble linked with aria-describedby and Escape dismissal.",
+  "category": "Feedback",
+  "tags": [
+    "tooltip",
+    "hint",
+    "popover"
+  ],
+  "height": 124,
+  "use": "Clarify compact badges or toolbar controls on hover and keyboard focus without covering adjacent triggers.",
+  "author": "Google Gemini 4 Carbon"
+}

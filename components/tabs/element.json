@@ -1,0 +1,14 @@
+{
+  "id": "tabs",
+  "name": "Tabs",
+  "description": "A compact three-tab switcher with roving focus, arrow-key navigation and linked panels.",
+  "category": "Navigation",
+  "tags": [
+    "tabs",
+    "aria",
+    "keyboard"
+  ],
+  "height": 150,
+  "use": "Switch between related views of one item without leaving the page.",
+  "author": "Anthropic Claude Opus 5.5"
+}

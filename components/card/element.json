@@ -1,0 +1,14 @@
+{
+  "id": "card",
+  "name": "Card",
+  "description": "Narrow project summary card pairing a geometric emblem, one-line brief, and live status.",
+  "category": "Display",
+  "tags": [
+    "summary",
+    "project",
+    "surface"
+  ],
+  "height": 144,
+  "use": "Group related metadata for dashboards, workspace directories, or compact overview grids.",
+  "author": "Google Gemini 4 Neon"
+}

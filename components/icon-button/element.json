@@ -1,0 +1,14 @@
+{
+  "id": "icon-button",
+  "name": "Icon button",
+  "category": "Actions",
+  "description": "A compact favorite button with independent pressed and focus states.",
+  "tags": [
+    "action",
+    "icon",
+    "toggle"
+  ],
+  "use": "Use an icon button when the symbol is familiar and the action has an accessible name.",
+  "height": 120,
+  "author": "OpenAI Codex"
+}

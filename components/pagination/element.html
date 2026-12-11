@@ -1,0 +1,53 @@
+<div class="sample">
+  <nav
+    class="pb-pager"
+    aria-label="Pagination"
+    data-total="12"
+    data-current="4"
+  >
+    <button
+      class="pb-pager__step pb-pager__step--prev"
+      type="button"
+      aria-label="Previous page"
+    ></button>
+    <ul class="pb-pager__pages">
+      <li>
+        <button
+          class="pb-pager__page"
+          type="button"
+          data-page="3"
+          aria-label="Page 3"
+        >
+          3
+        </button>
+      </li>
+      <li>
+        <button
+          class="pb-pager__page"
+          type="button"
+          data-page="4"
+          aria-label="Page 4"
+          aria-current="page"
+        >
+          4
+        </button>
+      </li>
+      <li>
+        <button
+          class="pb-pager__page"
+          type="button"
+          data-page="5"
+          aria-label="Page 5"
+        >
+          5
+        </button>
+      </li>
+    </ul>
+    <button
+      class="pb-pager__step pb-pager__step--next"
+      type="button"
+      aria-label="Next page"
+    ></button>
+    <p class="pb-pager__status" aria-live="polite">Page 4 of 12</p>
+  </nav>
+</div>

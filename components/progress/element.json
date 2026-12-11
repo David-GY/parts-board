@@ -1,0 +1,14 @@
+{
+  "id": "progress",
+  "name": "Progress",
+  "description": "Determinate progress indicator pairing a native progress bar with clear task labeling and completion percentage.",
+  "category": "Feedback",
+  "tags": [
+    "progress",
+    "status",
+    "meter"
+  ],
+  "height": 120,
+  "use": "Display known completion progress for file exports, asset indexing, or multi-step checklists.",
+  "author": "Google Gemini 4 Carbon"
+}

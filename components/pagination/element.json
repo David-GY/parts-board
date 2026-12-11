@@ -1,0 +1,14 @@
+{
+  "id": "pagination",
+  "name": "Pagination",
+  "description": "A compact pager with a sliding three-page window, disabled ends and a live page status.",
+  "category": "Navigation",
+  "tags": [
+    "pagination",
+    "pager",
+    "paging"
+  ],
+  "height": 110,
+  "use": "Step through long lists of parts or search results one page at a time.",
+  "author": "Anthropic Claude Opus 5.5"
+}

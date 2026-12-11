@@ -1,0 +1,14 @@
+{
+  "id": "radio-group",
+  "name": "Radio group",
+  "category": "Inputs",
+  "description": "A small set of mutually exclusive options with native keyboard support.",
+  "tags": [
+    "form",
+    "choice",
+    "native"
+  ],
+  "use": "Use radio buttons when all choices should be visible and only one can be selected.",
+  "height": 120,
+  "author": "OpenAI Codex"
+}

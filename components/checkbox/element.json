@@ -1,0 +1,14 @@
+{
+  "id": "checkbox",
+  "name": "Checkbox",
+  "category": "Inputs",
+  "description": "Native checkboxes for two independent notification settings.",
+  "tags": [
+    "form",
+    "choice",
+    "native"
+  ],
+  "use": "Use checkboxes for independent options that a person can combine.",
+  "height": 120,
+  "author": "OpenAI Codex"
+}

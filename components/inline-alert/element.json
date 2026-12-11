@@ -1,0 +1,14 @@
+{
+  "id": "inline-alert",
+  "name": "Inline alert",
+  "description": "Lilac informational banner with concise guidance and an accessible dismiss control.",
+  "category": "Feedback",
+  "tags": [
+    "alert",
+    "notice",
+    "banner"
+  ],
+  "height": 136,
+  "use": "Place above forms or panels to surface helpful workspace context that users can dismiss once read.",
+  "author": "Google Gemini 4 Carbon"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "empty-state",
+  "name": "Empty State",
+  "description": "Compact dashed placeholder with clear guidance and a primary action to populate items.",
+  "category": "Display",
+  "tags": [
+    "empty",
+    "placeholder",
+    "action"
+  ],
+  "height": 192,
+  "use": "Fill blank panels or filtered lists with a brief explanation and one clear next step.",
+  "author": "Google Gemini 4 Neon"
+}

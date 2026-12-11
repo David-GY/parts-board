@@ -1,0 +1,14 @@
+{
+  "id": "select-menu",
+  "name": "Select menu",
+  "category": "Inputs",
+  "description": "A labeled native select for picking one item from a fixed set.",
+  "tags": [
+    "form",
+    "choice",
+    "native"
+  ],
+  "use": "Use a select when users need one choice and space is limited.",
+  "height": 120,
+  "author": "OpenAI Codex"
+}

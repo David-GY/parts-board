@@ -1,0 +1,38 @@
+.pb-button-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  position: relative;
+}
+.pb-button {
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.pb-button--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.pb-button--primary:hover {
+  filter: brightness(0.88);
+}
+.pb-button--secondary {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+.pb-button--secondary:hover {
+  background: var(--wash);
+}
+.pb-button-demo__status {
+  position: absolute;
+  top: calc(100% + 6px);
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}

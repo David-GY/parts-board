@@ -1,0 +1,14 @@
+{
+  "id": "button",
+  "name": "Button",
+  "category": "Actions",
+  "description": "Primary and secondary buttons for clear, actionable choices.",
+  "tags": [
+    "action",
+    "control",
+    "form"
+  ],
+  "use": "Use a primary button for the main action and a secondary button for an alternative such as Cancel.",
+  "height": 120,
+  "author": "OpenAI Codex"
+}

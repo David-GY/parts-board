@@ -1,0 +1,14 @@
+{
+  "id": "avatar",
+  "name": "Avatar",
+  "description": "Overlapping stack of initial badges with accessible member labels and focus readout.",
+  "category": "Display",
+  "tags": [
+    "people",
+    "initials",
+    "stack"
+  ],
+  "height": 120,
+  "use": "Show assignees or active collaborators in tight toolbars, card headers, and table cells.",
+  "author": "Google Gemini 4 Neon"
+}

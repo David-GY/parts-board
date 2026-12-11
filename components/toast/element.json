@@ -1,0 +1,14 @@
+{
+  "id": "toast",
+  "name": "Toast",
+  "description": "Triggerable status toast with polite live-region announcement and manual close control.",
+  "category": "Feedback",
+  "tags": [
+    "toast",
+    "notification",
+    "status"
+  ],
+  "height": 148,
+  "use": "Confirm quick background operations such as clipboard copies or saved snapshots without interrupting focus.",
+  "author": "Google Gemini 4 Carbon"
+}

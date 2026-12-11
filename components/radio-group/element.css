@@ -1,0 +1,28 @@
+.pb-radio {
+  width: max-content;
+  max-width: 100%;
+}
+.pb-radio fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pb-radio legend {
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 640;
+}
+.pb-radio label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pb-radio input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+}

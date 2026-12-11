@@ -1,0 +1,14 @@
+{
+  "id": "accordion",
+  "name": "Accordion",
+  "description": "A single-open accordion built on native details and summary with an animated chevron.",
+  "category": "Navigation",
+  "tags": [
+    "accordion",
+    "details",
+    "disclosure"
+  ],
+  "height": 210,
+  "use": "Group short answers or settings sections so only one expands at a time.",
+  "author": "Anthropic Claude Opus 5.5"
+}

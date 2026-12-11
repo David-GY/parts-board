@@ -1,0 +1,14 @@
+{
+  "id": "breadcrumbs",
+  "name": "Breadcrumbs",
+  "description": "A wrapping breadcrumb trail with CSS chevrons, truncation and a marked current page.",
+  "category": "Navigation",
+  "tags": [
+    "breadcrumbs",
+    "wayfinding",
+    "links"
+  ],
+  "height": 96,
+  "use": "Show where a page sits in the library and give quick links back to parent levels.",
+  "author": "Anthropic Claude Opus 5.5"
+}

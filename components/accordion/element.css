@@ -1,0 +1,66 @@
+.pb-acc {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.pb-acc__item + .pb-acc__item {
+  border-top: 1px solid var(--line);
+}
+.pb-acc__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.pb-acc__summary::-webkit-details-marker {
+  display: none;
+}
+.pb-acc__summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.pb-acc__summary:hover {
+  background: var(--wash);
+}
+.pb-acc__summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.pb-acc__item[open] > .pb-acc__summary {
+  color: var(--accent);
+}
+.pb-acc__item[open] > .pb-acc__summary::after {
+  margin-top: 3px;
+  border-color: var(--accent);
+  transform: rotate(-135deg);
+}
+.pb-acc__body {
+  padding: 0 12px 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-acc__summary,
+  .pb-acc__summary::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "dialog",
+  "name": "Dialog",
+  "description": "Accessible confirmation modal built with the native dialog element, keyboard focus management, and backdrop dismissal.",
+  "category": "Feedback",
+  "tags": [
+    "dialog",
+    "modal",
+    "confirm"
+  ],
+  "height": 204,
+  "use": "Gate irreversible or layout-altering actions behind an explicit user-initiated confirmation prompt.",
+  "author": "Google Gemini 4 Carbon"
+}

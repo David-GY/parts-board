@@ -1,0 +1,14 @@
+{
+  "id": "segmented-control",
+  "name": "Segmented Control",
+  "description": "Native radio buttons grouped in a fieldset and styled as a filled segmented switch.",
+  "category": "Navigation",
+  "tags": [
+    "radio",
+    "toggle",
+    "view"
+  ],
+  "height": 130,
+  "use": "Let people pick one display mode from a small set of mutually exclusive options.",
+  "author": "Anthropic Claude Opus 5.5"
+}

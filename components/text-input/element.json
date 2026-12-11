@@ -1,0 +1,14 @@
+{
+  "id": "text-input",
+  "name": "Text input",
+  "category": "Inputs",
+  "description": "A labeled field with an example email address and a native input type.",
+  "tags": [
+    "form",
+    "field",
+    "text"
+  ],
+  "use": "Use a short label and choose the input type that matches the value you need.",
+  "height": 120,
+  "author": "OpenAI Codex"
+}

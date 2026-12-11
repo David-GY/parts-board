@@ -1,0 +1,14 @@
+{
+  "id": "dropdown-menu",
+  "name": "Dropdown Menu",
+  "description": "An accessible sort menu with radio items, arrow-key navigation and dismissal on Escape, Tab, outside click or focus loss.",
+  "category": "Navigation",
+  "tags": [
+    "menu",
+    "dropdown",
+    "keyboard"
+  ],
+  "height": 200,
+  "use": "Offer a short list of sort or action choices behind one compact trigger button.",
+  "author": "Anthropic Claude Opus 5.5"
+}

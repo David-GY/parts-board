@@ -1,0 +1,14 @@
+{
+  "id": "data-table",
+  "name": "Data Table",
+  "description": "Compact two-column status table with accessible click-to-sort ordering on the name column.",
+  "category": "Display",
+  "tags": [
+    "table",
+    "sortable",
+    "data"
+  ],
+  "height": 196,
+  "use": "Present structured records where users need quick alphabetical sorting and clear status scanning.",
+  "author": "Google Gemini 4 Neon"
+}

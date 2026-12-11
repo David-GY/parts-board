@@ -1,0 +1,11 @@
+{
+  "name": "parts-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local whiteboard for reusable web UI elements",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}

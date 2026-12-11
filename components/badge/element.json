@@ -1,0 +1,14 @@
+{
+  "id": "badge",
+  "name": "Badge",
+  "description": "Compact status pills highlighting new, active, and draft states in a centered row.",
+  "category": "Display",
+  "tags": [
+    "status",
+    "pill",
+    "label"
+  ],
+  "height": 96,
+  "use": "Attach beside titles, table rows, or list items to communicate state at a glance.",
+  "author": "Google Gemini 4 Neon"
+}

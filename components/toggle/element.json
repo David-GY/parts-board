@@ -1,0 +1,14 @@
+{
+  "id": "toggle",
+  "name": "Toggle",
+  "category": "Inputs",
+  "description": "A two-state control for settings with immediate effect.",
+  "tags": [
+    "form",
+    "settings",
+    "switch"
+  ],
+  "use": "Use a switch when changing it immediately enables or disables a setting.",
+  "height": 120,
+  "author": "OpenAI Codex"
+}

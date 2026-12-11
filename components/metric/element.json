@@ -1,0 +1,14 @@
+{
+  "id": "metric",
+  "name": "Metric",
+  "description": "Compact KPI card with tabular figures, trend delta pill, and sprint progress bar.",
+  "category": "Display",
+  "tags": [
+    "kpi",
+    "stats",
+    "analytics"
+  ],
+  "height": 148,
+  "use": "Highlight a single key indicator and its recent momentum at the top of an overview view.",
+  "author": "Google Gemini 4 Neon"
+}

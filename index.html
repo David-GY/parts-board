@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Parts Board — Component library</title>
+  <link rel="stylesheet" href="app/board.css">
+  <script defer src="app/icons.js"></script>
+  <script defer src="app/catalog.js"></script>
+  <script defer src="app/workspace.js"></script>
+  <script defer src="app/board.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#board">Skip to components</a>
+  <header class="app-header">
+    <div class="brand">
+      <button class="icon-button mobile-nav" id="toggle-nav" type="button" aria-label="Toggle collections" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+      <a href="index.html" class="brand-link"><span class="brand-mark" data-icon="mark" aria-hidden="true"></span>Parts Board</a>
+    </div>
+    <label class="search" for="search">
+      <span data-icon="search" aria-hidden="true"></span>
+      <input id="search" type="search" placeholder="Search elements…" autocomplete="off">
+      <span class="sr-only">Search elements</span>
+      <kbd id="search-key" aria-hidden="true">Ctrl K</kbd>
+    </label>
+    <div class="header-actions">
+      <details class="menu-popover" id="library-menu">
+        <summary class="button" title="Import or export library"><span data-icon="archive" aria-hidden="true"></span><span class="hide-small">Library</span><span data-icon="chevron-down" aria-hidden="true"></span></summary>
+        <div class="menu-items">
+          <button type="button" id="import-library"><span data-icon="upload" aria-hidden="true"></span>Import backup</button>
+          <button type="button" id="export-library"><span data-icon="download" aria-hidden="true"></span>Export backup</button>
+        </div>
+      </details>
+      <button class="button primary" id="new-element" type="button"><span data-icon="plus" aria-hidden="true"></span><span>New<span class="hide-small"> element</span></span></button>
+      <input id="import-input" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Library collections">
+      <div class="sidebar-content">
+        <h2>Collections</h2>
+        <nav id="collections" aria-label="Collections"></nav>
+        <h2>Categories</h2>
+        <nav id="categories" aria-label="Categories"></nav>
+      </div>
+      <div class="workspace-note"><span class="workspace-icon" data-icon="folder" aria-hidden="true"></span><div><strong>Local workspace</strong><small>On this device</small></div></div>
+    </aside>
+    <main id="board" class="board" tabindex="-1">
+      <div class="board-heading">
+        <div class="heading-path"><span data-icon="layers" aria-hidden="true"></span> Workspace <span data-icon="chevron-right" aria-hidden="true"></span><span>Library</span></div>
+        <h1>Component library</h1>
+        <p>Browse, edit, and reuse UI elements across your projects.</p>
+      </div>
+      <div class="board-tools">
+        <div class="results-heading"><h2 id="collection-title">All elements</h2><span id="result-count" class="count" aria-live="polite"></span></div>
+        <div class="board-controls">
+          <details id="filter-menu" class="menu-popover">
+            <summary class="button" title="Filter and sort"><span data-icon="filter" aria-hidden="true"></span><span class="hide-small">Filter</span><span id="filter-dot" class="filter-dot" hidden></span></summary>
+            <div class="menu-items filter-items">
+              <label>Tag <select id="tag-filter"><option value="">All tags</option></select></label>
+              <label>Sort by <select id="sort"><option value="board">Board order</option><option value="az">Name A–Z</option><option value="edited">Recently edited</option></select></label>
+              <button type="button" id="reset-filters">Reset filters</button>
+            </div>
+          </details>
+          <div class="segmented" aria-label="Board view" role="group">
+            <button class="icon-button" id="board-view" type="button" title="Grid view" aria-label="Grid view" aria-pressed="true" data-icon="grid"></button>
+            <button class="icon-button" id="list-view" type="button" title="List view" aria-label="List view" aria-pressed="false" data-icon="list"></button>
+          </div>
+        </div>
+      </div>
+      <div class="canvas">
+        <div id="tiles" class="tiles"></div>
+        <section id="empty-board" class="empty-board" hidden>
+          <span data-icon="search" aria-hidden="true"></span>
+          <h3 id="empty-title"></h3>
+          <p id="empty-message"></p>
+          <button class="button" type="button" id="clear-search">Show all elements</button>
+        </section>
+      </div>
+      <div class="board-bottom">
+        <span class="board-hint"><span data-icon="board" aria-hidden="true"></span><span id="board-hint-text">Board view</span></span>
+        <div class="zoom" role="group" aria-label="Board zoom">
+          <button class="icon-button" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" data-icon="minus"></button>
+          <button id="zoom-reset" type="button" title="Reset zoom" aria-label="Reset zoom">100%</button>
+          <button class="icon-button" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in" data-icon="plus"></button>
+        </div>
+      </div>
+    </main>
+    <aside class="inspector" id="inspector" aria-label="Element inspector">
+      <div id="inspector-body"></div>
+    </aside>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <header class="editor-header">
+        <div><h2 id="editor-title">Edit element</h2><span id="editor-path"></span></div>
+        <button type="button" id="close-editor" class="icon-button" aria-label="Close editor" data-icon="x"></button>
+      </header>
+      <div class="editor-grid">
+        <div class="editor-fields">
+          <div class="field-row"><label>Name<input id="edit-name" required maxlength="80" placeholder="Element name"></label><label>Category<select id="edit-category"></select></label></div>
+          <label>Description<input id="edit-description" maxlength="240" placeholder="What does this element do?"></label>
+          <label>Tags <input id="edit-tags" maxlength="180" placeholder="Separate tags with commas"></label>
+          <label>Usage <input id="edit-use" maxlength="420" placeholder="When would you use it?"></label>
+          <div class="code-entry"><div class="editor-tabs" role="group" aria-label="Source language" id="editor-tabs"></div><label class="sr-only" for="edit-source">Component source</label><textarea id="edit-source" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+        </div>
+        <div class="editor-preview">
+          <div class="preview-heading"><strong>Live preview</strong><button class="button compact" type="button" id="reset-draft" title="Restore the saved source"><span data-icon="refresh" aria-hidden="true"></span>Revert</button></div>
+          <div id="draft-preview" class="draft-preview"></div>
+          <p id="draft-error" class="draft-error" aria-live="polite"></p>
+        </div>
+      </div>
+      <footer class="editor-footer">
+        <p id="editor-status" aria-live="polite">Changes save to this browser.</p>
+        <button type="button" class="button" id="cancel-edit">Cancel</button>
+        <button type="submit" class="button primary"><span data-icon="check" aria-hidden="true"></span>Save element</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <form method="dialog" class="confirmation">
+      <h2 id="remove-title">Remove element?</h2>
+      <p id="remove-message"></p>
+      <div><button class="button" value="cancel" autofocus>Cancel</button><button class="button destructive" value="remove">Remove</button></div>
+    </form>
+  </dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

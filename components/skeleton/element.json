@@ -1,0 +1,14 @@
+{
+  "id": "skeleton",
+  "name": "Skeleton",
+  "description": "Static lilac-tinted placeholder card reserving layout structure without distracting motion.",
+  "category": "Feedback",
+  "tags": [
+    "skeleton",
+    "loading",
+    "placeholder"
+  ],
+  "height": 136,
+  "use": "Hold card dimensions steady while asynchronous metadata or preview thumbnails finish loading.",
+  "author": "Google Gemini 4 Carbon"
+}
