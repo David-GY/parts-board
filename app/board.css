@@ -78,7 +78,7 @@ kbd { padding: 2px 6px; color: var(--secondary); background: white; border: 1px 
 .sidebar nav { display: grid; gap: 3px; }
 .nav-item { display: grid; grid-template-columns: 18px 1fr auto; gap: 9px; align-items: center; min-height: 36px; width: 100%; text-align: left; padding: 0 9px; border: 1px solid transparent; border-radius: 7px; color: var(--secondary); background: transparent; font-size: 13px; }
 .nav-item:hover { background: #f5f5fc; }
-.nav-item[aria-current="true"] { color: var(--accent-text); background: var(--accent-wash); font-weight: 700; }
+.nav-item[aria-current="true"] { color: var(--accent-text); font-weight: 700; }
 .nav-item svg { width: 16px; height: 16px; }
 .nav-count { font-size: 11px; font-variant-numeric: tabular-nums; }
 .workspace-note { display: flex; align-items: center; gap: 9px; padding: 10px 8px 1px; margin-top: 14px; border-top: 1px solid var(--stroke); }
@@ -105,7 +105,7 @@ kbd { padding: 2px 6px; color: var(--secondary); background: white; border: 1px 
 .filter-items button { color: var(--accent-text); padding-left: 1px; }
 .segmented { display: flex; padding: 2px; gap: 2px; border-radius: 7px; border: 1px solid var(--stroke); background: #f6f6fb; }
 .segmented .icon-button { width: 30px; min-height: 28px; border: 1px solid transparent; background: transparent; color: var(--secondary); border-radius: 5px; }
-.segmented .icon-button[aria-pressed="true"] { border-color: var(--stroke); background: #fff; color: var(--accent-text); box-shadow: 0 1px 2px #211d4912; }
+.segmented .icon-button[aria-pressed="true"] { color: var(--accent-text); }
 .canvas { overflow: auto; overscroll-behavior: contain; padding: 22px 28px 28px; background-image: radial-gradient(circle, #d9dcec 1px, transparent 1px); background-size: 15px 15px; background-position: 8px 8px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 201px), 1fr)); align-content: start; gap: 16px; zoom: var(--zoom, 1); }
 .tile { min-width: 0; position: relative; background: #fff; border: 1px solid #dfe1ed; border-radius: 10px; box-shadow: 0 2px 3px #2f2a5d09; transition: border-color var(--motion-quick), box-shadow var(--motion-short); }
@@ -162,7 +162,7 @@ kbd { padding: 2px 6px; color: var(--secondary); background: white; border: 1px 
 .inspect-close { display: none; }
 .inspect-tabs { display: flex; gap: 19px; padding: 0 19px; border-bottom: 1px solid var(--stroke); }
 .inspect-tabs button, .editor-tabs button { min-height: 35px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--secondary); padding: 0 1px; font-size: 12px; font-weight: 650; }
-.inspect-tabs button[aria-pressed="true"], .editor-tabs button[aria-pressed="true"] { color: var(--accent-text); border-color: var(--accent); }
+.inspect-tabs button[aria-pressed="true"], .editor-tabs button[aria-pressed="true"] { color: var(--accent-text); }
 .inspect-family { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; margin: 13px 19px 0; }
 .inspect-family .button { gap: 4px; padding: 0 7px; }
 .family-picker { min-width: 0; padding: 5px 7px 5px 9px; display: flex; gap: 7px; align-items: center; justify-content: space-between; color: var(--accent-text); background: #f6f4ff; border: 1px solid #ebe6ff; border-radius: 7px; font-size: 11px; font-weight: 650; }
@@ -327,3 +327,33 @@ dialog::backdrop { background: #27244368; }
   .button:active, .icon-button:active { transform: none; }
 }
 
+
+:is(.inspect-tabs, .editor-tabs, .sidebar-content, .segmented) {
+  isolation: isolate;
+}
+:is(.inspect-tabs, .editor-tabs, .segmented) button, .nav-item {
+  position: relative;
+}
+:is(.inspect-tabs, .editor-tabs, .segmented) button[aria-pressed="true"]::after,
+.nav-item[aria-current="true"]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+}
+.nav-item[aria-current="true"]::after,
+.segmented button[aria-pressed="true"]::after {
+  inset: -1px;
+  height: auto;
+  border-radius: inherit;
+  background: var(--accent-wash);
+}
+.segmented button[aria-pressed="true"]::after {
+  background: white;
+  border: 1px solid var(--stroke);
+  box-shadow: 0 1px 2px #211d4912;
+}

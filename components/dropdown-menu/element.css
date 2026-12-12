@@ -120,11 +120,7 @@
   border-bottom: 2px solid transparent;
   transform: rotate(-45deg);
 }
-.pb-menu__item:hover,
-.pb-menu__item:focus {
-  background: var(--accent-soft);
-  outline: none;
-}
+
 .pb-menu__item:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;

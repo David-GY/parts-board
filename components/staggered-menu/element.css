@@ -141,12 +141,8 @@
     background-color var(--dur) ease,
     color var(--dur) ease;
 }
-.sm-item:hover,
-.sm-item:focus-visible {
-  background: var(--wash, #f5f7fa);
-}
+
 .sm-item[aria-checked="true"] {
-  background: var(--accent-soft, #e8f0fe);
   color: var(--accent, #2563eb);
   font-weight: 600;
 }

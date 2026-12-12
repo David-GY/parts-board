@@ -79,3 +79,14 @@
     transition: none;
   }
 }
+
+.pb-pager__pages { position: relative; }
+.pb-tracking .pb-pager__page {
+  background: transparent;
+  transition: color var(--motion-short), border-color var(--motion-short);
+}
+.pb-tracking .pb-pager__page[aria-current] { border-color: transparent; }
+@keyframes page-shift {
+  from { opacity: .35; transform: translateX(var(--shift)); }
+}
+.pb-pager__page span { animation: page-shift var(--motion-glide) var(--ease-glide); }

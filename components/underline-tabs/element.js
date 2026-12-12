@@ -19,6 +19,8 @@
       list.style.setProperty("--ut-s", t.offsetWidth / 100);
     };
     const select = (t, focus) => {
+      const old = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+      root.style.setProperty("--slide-from", tabs.indexOf(t) < old ? "-14px" : "14px");
       tabs.forEach((x, index) => {
         const on = x === t;
         x.setAttribute("aria-selected", String(on));

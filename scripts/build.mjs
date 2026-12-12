@@ -31,6 +31,8 @@ export async function build() {
     read('order.json'),
     read('tokens.css'),
   ]);
+  // Inline selection motion only in components that opt in so exports stay self-contained.
+  const [glideCSS, glideJS] = await Promise.all([read('glide.css'), read('glide.js')]);
   const order = JSON.parse(orderText);
   if (!Array.isArray(order) || new Set(order).size !== order.length || !order.every((id) => idPattern.test(id))) {
     throw new Error('components/order.json must contain unique kebab-case component IDs.');
@@ -38,7 +40,7 @@ export async function build() {
 
   const entries = await Promise.all(directories.filter((file) => file.isDirectory()).map(async ({ name: id }) => {
     if (!idPattern.test(id)) throw new Error('Invalid component folder: ' + id);
-    const [metadata, html, css, js] = await Promise.all([
+    const [metadata, html, sourceCSS, sourceJS] = await Promise.all([
       read(id + '/element.json'),
       read(id + '/element.html'),
       read(id + '/element.css'),
@@ -57,6 +59,9 @@ export async function build() {
         !html.trim()) {
       throw new Error('Invalid metadata or empty HTML for ' + id + '.');
     }
+    const glide = html.includes('data-glide=');
+    const css = glide ? glideCSS + '\n' + sourceCSS : sourceCSS;
+    const js = glide ? sourceJS + '\n' + glideJS : sourceJS;
     new vm.Script(js, { filename: id + '/element.js' });
     return { ...entry, html: html.trim(), css: css.trim(), js: js.trim() };
   }));

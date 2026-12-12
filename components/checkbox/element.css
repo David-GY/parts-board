@@ -29,3 +29,30 @@
   margin: 0;
   accent-color: var(--accent);
 }
+
+@media (forced-colors: none) {
+  .pb-checks input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color var(--motion-short), border-color var(--motion-short);
+  }
+  .pb-checks input:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .pb-checks input::before {
+    content: "";
+    width: 9px;
+    height: 5px;
+    border: solid var(--on-accent);
+    border-width: 0 0 2px 2px;
+    transform: translateY(-1px) rotate(-45deg);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--motion-medium) var(--ease-glide);
+  }
+  .pb-checks input:checked::before { clip-path: inset(0); }
+}

@@ -13,6 +13,8 @@ document
       panels[i].tabIndex = 0;
     });
     function select(i, focus) {
+      const old = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+      root.style.setProperty("--slide-from", i < old ? "-14px" : "14px");
       tabs.forEach(function (tab, j) {
         var on = j === i;
         tab.setAttribute("aria-selected", String(on));

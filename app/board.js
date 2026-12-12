@@ -112,7 +112,30 @@
       '</span><span class="nav-count">' + count + '</span></button>';
   }
 
+  // Preserve the highlight's on-screen position when a toolbar is rebuilt.
+  function moveSelection(selector) {
+    const before = document.querySelector(selector);
+    const rect = before?.getBoundingClientRect();
+    if (!rect?.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+    const matrix = getComputedStyle(before, '::after').transform;
+    const offset = matrix === 'none' ? new DOMMatrix() : new DOMMatrix(matrix);
+    return () => {
+      const after = document.querySelector(selector);
+      const target = after?.getBoundingClientRect();
+      if (!target?.width || before === after) return;
+      const dx = rect.left + offset.e - target.left;
+      const dy = rect.top + offset.f - target.top;
+      const scale = rect.width * offset.a / target.width;
+      if (!dx && !dy && scale === 1) return;
+      after.animate([
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scaleX(' + scale + ')' },
+        { transform: 'none' }
+      ], { pseudoElement: '::after', duration: 325, easing: 'cubic-bezier(.25,.1,.2,1)' });
+    };
+  }
+
   function renderNav(all) {
+    const moveNav = moveSelection('.nav-item[aria-current="true"]');
     const favorites = new Set(state.favorites);
     byId('collections').innerHTML =
       navItem('all', 'All elements', 'grid', all.length) +
@@ -123,6 +146,7 @@
       navItem('edited', 'Edited elements', 'pencil', all.filter(({ id }) => Object.hasOwn(state.overrides, id)).length);
     byId('categories').innerHTML = Object.entries(categories).map(([name, item]) =>
       navItem(name, name, item.icon, all.filter((entry) => entry.category === name).length)).join('');
+    moveNav();
   }
 
   function refreshTags(all) {
@@ -169,8 +193,10 @@
   function renderView() {
     tiles.classList.toggle('list', state.view === 'list');
     tiles.style.setProperty('--zoom', state.zoom / 100);
+    const moveView = moveSelection('.segmented [aria-pressed="true"]');
     byId('board-view').setAttribute('aria-pressed', String(state.view === 'board'));
     byId('list-view').setAttribute('aria-pressed', String(state.view === 'list'));
+    moveView();
     byId('zoom-reset').textContent = state.zoom + '%';
     byId('zoom-out').disabled = state.zoom === zoomSteps[0];
     byId('zoom-in').disabled = state.zoom === zoomSteps.at(-1);
@@ -239,6 +265,7 @@
   }
 
   function renderInspector() {
+    const moveTab = moveSelection('.inspect-tabs [aria-pressed="true"]');
     const active = inspectorBody.contains(document.activeElement) ? document.activeElement : null;
     const activeControl = active?.dataset.action ? '[data-action="' + CSS.escape(active.dataset.action) + '"]' :
       active?.dataset.tab ? '[data-tab="' + CSS.escape(active.dataset.tab) + '"]' : null;
@@ -276,6 +303,7 @@
       'Copy HTML</button><button class="button primary" type="button" data-action="edit">' + icon('pencil') +
       'Edit element</button></div>';
 
+    moveTab();
     const content = byId('inspect-content');
     const section = (heading, detail) => '<section class="inspect-section"><h3>' + escape(heading) + '</h3>' + detail + '</section>';
     if (inspectorTab === 'preview') {
@@ -517,8 +545,10 @@
   function selectLanguage(value) {
     draftLanguage = value;
     const bar = byId('editor-tabs');
+    const moveLanguage = moveSelection('.editor-tabs [aria-pressed="true"]');
     bar.innerHTML = Object.entries(languageNames).map(([language, label]) =>
       '<button type="button" data-language="' + language + '" aria-pressed="' + (language === value) + '">' + label + '</button>').join('');
+    moveLanguage();
     fields.source.value = draft[value];
     fields.source.setAttribute('aria-label', languageNames[value] + ' source');
   }

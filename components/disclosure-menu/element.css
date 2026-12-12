@@ -176,12 +176,8 @@
       calc(var(--i, 0) * calc(var(--motion-short, 160ms) * 0.28)),
     background-color var(--motion-short, 160ms) ease;
 }
-.dm-item:hover {
-  background: var(--wash, #f5f5f6);
-}
-.dm-item[aria-checked="true"] {
-  background: var(--accent-soft, rgba(37, 99, 235, 0.1));
-}
+
+.dm-item[aria-checked="true"] { color: var(--accent); }
 .dm-item:focus-visible {
   outline: 2px solid var(--accent, #2563eb);
   outline-offset: -2px;
@@ -227,3 +223,5 @@
   line-height: 1.2;
   color: var(--muted, #6b7280);
 }
+
+.dm-menu { position: relative; }

@@ -1,0 +1,24 @@
+[data-glide] {
+  isolation: isolate;
+}
+[data-glide].pb-tracking::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: var(--gw);
+  height: var(--gh);
+  transform: translate(var(--gx), var(--gy));
+  background: var(--accent);
+  border-radius: var(--radius);
+  transition-property: transform, width, height;
+  transition-duration: var(--motion-glide);
+  transition-timing-function: var(--ease-glide);
+}
+[data-glide="menu"].pb-tracking::before {
+  background: var(--accent-soft);
+  border-radius: 6px;
+  transition-duration: var(--motion-medium);
+}

@@ -45,7 +45,7 @@
   transform: translateX(var(--ut-x, 0px)) scaleX(var(--ut-s, 0));
 }
 .ut-ready .ut-bar {
-  transition: transform var(--motion-medium) var(--ease-standard);
+  transition: transform var(--motion-glide) var(--ease-glide);
 }
 .ut-panel {
   border-radius: 8px;
@@ -56,13 +56,7 @@
   outline-offset: 2px;
 }
 .ut-panel:not([hidden]) {
-  animation: ut-in var(--motion-short) var(--ease-enter);
-}
-@keyframes ut-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
+  animation: pb-slide-in var(--motion-glide) var(--ease-glide);
 }
 .ut-meta {
   margin: 0 0 calc(8px * var(--spacing-scale, 1));

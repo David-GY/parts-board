@@ -4,6 +4,7 @@
   "description": "Native radio buttons grouped in a fieldset and styled as a filled segmented switch.",
   "category": "Navigation",
   "tags": [
+    "motion",
     "radio",
     "toggle",
     "view"

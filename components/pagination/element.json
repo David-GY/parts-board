@@ -4,6 +4,7 @@
   "description": "A compact pager with a sliding three-page window, disabled ends and a live page status.",
   "category": "Navigation",
   "tags": [
+    "motion",
     "pagination",
     "pager",
     "paging"

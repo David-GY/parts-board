@@ -92,10 +92,7 @@
 .pm.open .pm-pop button:nth-child(3) {
   transition-delay: calc(var(--motion-short, 120ms) * 2 / 3);
 }
-.pm-pop button:hover,
-.pm-pop button:focus {
-  background: var(--wash);
-}
+
 .pm-pop span {
   color: var(--accent);
   width: 1em;

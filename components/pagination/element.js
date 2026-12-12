@@ -10,16 +10,24 @@ document
     var prev = root.querySelector(".pb-pager__step--prev");
     var next = root.querySelector(".pb-pager__step--next");
     var status = root.querySelector(".pb-pager__status");
+    var start;
     function render() {
       var count = pages.length;
-      var start = Math.max(
+      var previous = start;
+      start = Math.max(
         1,
-        Math.min(current - Math.floor(count / 2), total - count + 1),
+        Math.min(start == null ? current - Math.floor(count / 2) :
+          Math.max(current - count + 1, Math.min(start, current)), total - count + 1),
       );
       pages.forEach(function (btn, i) {
         var p = start + i;
         btn.parentNode.hidden = p > total;
-        btn.textContent = p;
+        if (previous != null && previous !== start) {
+          var number = document.createElement("span");
+          number.textContent = p;
+          number.style.setProperty("--shift", start > previous ? "14px" : "-14px");
+          btn.replaceChildren(number);
+        } else if (previous == null) btn.textContent = p;
         btn.setAttribute("data-page", p);
         btn.setAttribute("aria-label", "Page " + p);
         if (p === current) btn.setAttribute("aria-current", "page");

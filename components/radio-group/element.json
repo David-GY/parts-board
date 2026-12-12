@@ -4,6 +4,7 @@
   "category": "Inputs",
   "description": "A small set of mutually exclusive options with native keyboard support.",
   "tags": [
+    "motion",
     "form",
     "choice",
     "native"

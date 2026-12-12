@@ -38,7 +38,7 @@
   background: white;
   border-radius: 50%;
   box-shadow: 0 1px 2px #15152b35;
-  transition: transform var(--motion-short) var(--ease-standard);
+  transition: transform var(--motion-glide) var(--ease-glide);
 }
 .pb-switch__input:checked + .pb-switch__track {
   background: var(--accent);

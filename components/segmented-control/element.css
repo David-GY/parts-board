@@ -52,7 +52,6 @@
     color var(--motion-quick) var(--ease-standard);
 }
 .pb-seg__opt:hover input:not(:checked) + span {
-  background: var(--accent-soft);
   color: var(--accent);
 }
 .pb-seg__opt input:checked + span {
@@ -73,4 +72,15 @@
   .pb-seg__opt span {
     transition: none;
   }
+}
+
+.pb-seg__track { position: relative; }
+.pb-seg__track.pb-tracking::before {
+  border-radius: calc(var(--radius) - 3px);
+  box-shadow: 0 1px 2px #5546e84d;
+}
+.pb-tracking .pb-seg__opt input + span {
+  background: transparent;
+  box-shadow: none;
+  transition: color var(--motion-short) ease;
 }

@@ -27,6 +27,8 @@ Each `components/<element-id>/` folder contains `element.html`, `element.css`, `
 
 To link a variant, set its `variantOf` field in `element.json` to a base component ID. Each variant owns its source files. Use `--motion-quick`, `--motion-short`, and `--motion-medium` for motion timing. These durations respect the browser’s reduced-motion preference and the inspector’s reduce-motion control.
 
+For moving selections, use `--motion-glide` (325 ms at normal speed) and `--ease-glide`. The build inlines `components/glide.css` and `components/glide.js` into elements marked with `data-glide`. Put the attribute on the positioned container that holds the choices. See Tabs for variable-width buttons, Segmented control for native radio labels, and Dropdown menu for pointer and keyboard tracking. The editor and standalone HTML include the combined source.
+
 Visual controls update shared CSS variables. For custom styles, use the color and motion tokens and multiply padding and gap values by `var(--spacing-scale, 1)`. Mark a preview trigger with `data-parts-replay` to support replay. Its click handler can use `document.documentElement.dataset.partsReplaying` to detect replay and leave focus where the user placed it.
 
 1. Copy an existing element folder, give it a unique kebab-case ID, and update the `id`, display metadata, and source. `element.js` can be empty for a static component.

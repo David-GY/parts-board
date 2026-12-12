@@ -4,6 +4,7 @@
   "category": "Inputs",
   "description": "Native checkboxes for two independent notification settings.",
   "tags": [
+    "motion",
     "form",
     "choice",
     "native"

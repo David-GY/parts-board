@@ -59,10 +59,21 @@
   animation: none;
 }
 .pb-tabs__panel:not([hidden]) {
-  animation: pb-enter var(--motion-short) var(--ease-enter);
+  animation: pb-slide-in var(--motion-glide) var(--ease-glide);
 }
 @media (prefers-reduced-motion: reduce) {
   .pb-tabs__tab {
     transition: none;
   }
+}
+
+.pb-tabs__list { position: relative; }
+.pb-tabs__list.pb-tracking::before {
+  background: var(--surface);
+  border-radius: calc(var(--radius) - 3px);
+  box-shadow: 0 1px 3px #20223830, 0 0 0 1px var(--line);
+}
+.pb-tracking .pb-tabs__tab[aria-selected="true"] {
+  background: transparent;
+  box-shadow: none;
 }
