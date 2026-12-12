@@ -1,0 +1,15 @@
+{
+  "id": "bubble-tooltip",
+  "name": "Bubble tooltip",
+  "variantOf": "tooltip",
+  "category": "Feedback",
+  "description": "A compact help tooltip with a soft rise and three decorative bubbles.",
+  "tags": ["uiverse", "tooltip", "help", "motion"],
+  "use": "Use it for brief optional help. Keep essential instructions visible beside the related control.",
+  "height": 164,
+  "author": "Sacha-PDV · Uiverse Galaxy, adapted by OpenAI Codex",
+  "upstream": {
+    "notice": "uiverse-galaxy",
+    "url": "https://github.com/uiverse-io/galaxy/blob/adbd2ad/Tooltips/Sacha-PDV_angry-cat-58.html"
+  }
+}

@@ -1,0 +1,212 @@
+/* Adapted from Uiverse.io by MuhammadHasann. See the Uiverse Galaxy MIT notice. */
+.sample[data-play-switch] {
+  --ps-scale: var(--spacing-scale, 1);
+  --ps-pad: calc(10px * var(--ps-scale));
+  --ps-gap: calc(10px * var(--ps-scale));
+  --ps-track-w: clamp(76px, 44cqw, 96px);
+  --ps-track-p: 5px;
+  --ps-thumb-d: calc((var(--ps-track-w) - (var(--ps-track-p) * 2) - 2px) * 0.5);
+  --ps-travel: var(--ps-thumb-d);
+  --ps-dur: var(--motion-medium, 360ms);
+  --ps-quick: var(--motion-quick, 140ms);
+  --ps-ease: cubic-bezier(0.82, 0, 0.18, 1);
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 122px;
+  padding: var(--ps-pad);
+  display: grid;
+  place-items: center;
+  color: var(--ink, #18181b);
+  font-family: inherit;
+}
+
+.sample[data-play-switch] *,
+.sample[data-play-switch] *::before,
+.sample[data-play-switch] *::after {
+  box-sizing: border-box;
+}
+
+.sample[data-play-switch] .ps-field {
+  width: min(100%, 240px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ps-gap);
+  padding: calc(10px * var(--ps-scale)) calc(12px * var(--ps-scale));
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, rgba(120, 120, 128, 0.22));
+  border-radius: var(--radius, 14px);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--ps-quick) var(--ease-standard, ease), background-color var(--ps-quick) var(--ease-standard, ease);
+}
+
+@container (max-width: 195px) {
+  .sample[data-play-switch] .ps-field {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(8px * var(--ps-scale));
+  }
+  .sample[data-play-switch] .ps-field .ps-meta {
+    width: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+.sample[data-play-switch] .ps-field:hover {
+  border-color: color-mix(in srgb, var(--accent, #e11d48) 38%, var(--line, #d4d4d8));
+}
+
+.sample[data-play-switch] .ps-meta {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2px * var(--ps-scale));
+  min-width: 0;
+}
+
+.sample[data-play-switch] .ps-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink, #18181b);
+  white-space: nowrap;
+}
+
+.sample[data-play-switch] .ps-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--muted, #71717a);
+  transition: color var(--ps-quick) var(--ease-standard, ease);
+}
+
+.sample[data-play-switch] .ps-state::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--muted, #71717a);
+  opacity: 0.55;
+  transition: background-color var(--ps-quick) var(--ease-standard, ease), opacity var(--ps-quick) var(--ease-standard, ease), transform var(--ps-quick) var(--ease-enter, ease-out);
+}
+
+.sample[data-play-switch][data-active="true"] .ps-state {
+  color: var(--accent, #e11d48);
+}
+
+.sample[data-play-switch][data-active="true"] .ps-state::before {
+  background: var(--accent, #e11d48);
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.sample[data-play-switch] .ps-track-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.sample[data-play-switch] .ps-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.sample[data-play-switch] .ps-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: var(--ps-track-w);
+  padding: var(--ps-track-p);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--ink, #18181b) 88%, var(--surface, #272727));
+  border: 1px solid color-mix(in srgb, var(--ink, #18181b) 18%, var(--line, transparent));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.32), 0 1px 0 color-mix(in srgb, var(--surface, #fff) 50%, transparent);
+  transition: background-color var(--ps-dur) var(--ease-standard, ease), box-shadow var(--ps-quick) var(--ease-standard, ease);
+}
+
+.sample[data-play-switch] .ps-input:focus-visible + .ps-track {
+  outline: 2px solid var(--accent, #e11d48);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--accent-soft, rgba(225, 29, 72, 0.18));
+}
+
+.sample[data-play-switch] .ps-thumb {
+  position: relative;
+  width: var(--ps-thumb-d);
+  height: var(--ps-thumb-d);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--surface, #ffffff) 26%, var(--muted, #5e5e5e));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  display: grid;
+  place-items: center;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--ps-dur) var(--ps-ease), background-color var(--ps-dur) var(--ps-ease), box-shadow var(--ps-quick) var(--ease-standard, ease);
+}
+
+.sample[data-play-switch] .ps-field:active .ps-thumb {
+  transform: translate3d(0, 0, 0) scale(0.94);
+}
+
+.sample[data-play-switch] .ps-input:checked + .ps-track {
+  background: color-mix(in srgb, var(--ink, #18181b) 78%, var(--accent, #e11d48));
+}
+
+.sample[data-play-switch] .ps-input:checked + .ps-track .ps-thumb {
+  background: var(--accent, #f43f5e);
+  transform: translate3d(var(--ps-travel), 0, 0);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent, #f43f5e) 50%, rgba(0, 0, 0, 0.35));
+}
+
+.sample[data-play-switch] .ps-field:active .ps-input:checked + .ps-track .ps-thumb {
+  transform: translate3d(var(--ps-travel), 0, 0) scale(0.94);
+}
+
+.sample[data-play-switch] .ps-glyph {
+  display: block;
+  width: calc(var(--ps-thumb-d) * 0.46);
+  height: calc(var(--ps-thumb-d) * 0.46);
+  background: var(--on-accent, #fefefe);
+  border-radius: 2.5px;
+  clip-path: polygon(22% 8%, 86% 50%, 86% 50%, 22% 92%);
+  transition: clip-path var(--ps-dur) var(--ps-ease), transform var(--ps-dur) var(--ps-ease), border-radius var(--ps-dur) var(--ps-ease);
+}
+
+.sample[data-play-switch] .ps-input:checked + .ps-track .ps-glyph {
+  border-radius: 3px;
+  transform: scale(0.84);
+  clip-path: polygon(8% 8%, 92% 8%, 92% 92%, 8% 92%);
+}
+
+:root[data-motion="reduced"] .sample[data-play-switch] .ps-field,
+:root[data-motion="reduced"] .sample[data-play-switch] .ps-state,
+:root[data-motion="reduced"] .sample[data-play-switch] .ps-state::before,
+:root[data-motion="reduced"] .sample[data-play-switch] .ps-track,
+:root[data-motion="reduced"] .sample[data-play-switch] .ps-thumb,
+:root[data-motion="reduced"] .sample[data-play-switch] .ps-glyph {
+  transition-duration: 0ms !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample[data-play-switch] .ps-field,
+  .sample[data-play-switch] .ps-state,
+  .sample[data-play-switch] .ps-state::before,
+  .sample[data-play-switch] .ps-track,
+  .sample[data-play-switch] .ps-thumb,
+  .sample[data-play-switch] .ps-glyph {
+    transition-duration: 0ms !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ripple-button",
+  "name": "Ripple button",
+  "description": "Gradient action button with a center-out ripple that replays on every click or keyboard press. A small status line reports each action.",
+  "variantOf": "button",
+  "category": "Actions",
+  "tags": [
+    "uiverse",
+    "motion",
+    "button",
+    "ripple",
+    "gradient"
+  ],
+  "use": "Primary actions that need tactile confirmation feedback.",
+  "height": 160,
+  "author": "Satwinder04 · Uiverse Galaxy, adapted by Claude Opus 5.5",
+  "upstream": {
+    "notice": "uiverse-galaxy",
+    "url": "https://github.com/uiverse-io/galaxy/blob/adbd2ad/Buttons/Satwinder04_tame-panther-46.html"
+  }
+}

@@ -34,5 +34,10 @@
   "dropdown-menu",
   "popover-menu",
   "staggered-menu",
-  "disclosure-menu"
+  "disclosure-menu",
+  "ripple-button",
+  "pulse-loader",
+  "play-switch",
+  "bubble-tooltip",
+  "masonry-grid"
 ]

@@ -1,0 +1,73 @@
+/* Adapted from Uiverse.io by Sacha-PDV. See the Uiverse Galaxy MIT notice. */
+.uiv-tip {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-top: 62px;
+  margin: 0 auto;
+  width: min(100%, 170px);
+}
+
+.uiv-tip-trigger {
+  padding: calc(6px * var(--spacing-scale, 1)) calc(11px * var(--spacing-scale, 1));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.uiv-tip[data-open] .uiv-tip-trigger { background: var(--accent-soft); }
+
+.uiv-tip-copy {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  bottom: calc(100% - 53px);
+  padding: calc(6px * var(--spacing-scale, 1)) calc(8px * var(--spacing-scale, 1));
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  text-align: center;
+}
+
+.uiv-tip-copy::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(50% - 4px);
+  inset-block-start: 100%;
+  border: 4px solid transparent;
+  border-block-start-color: var(--accent);
+}
+
+.uiv-tip-bubble {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: 6%;
+  bottom: calc(100% - 55px);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.uiv-tip-bubble:nth-of-type(2) { left: 92%; bottom: calc(100% - 52px); width: 4px; height: 4px; }
+.uiv-tip-bubble:nth-of-type(3) { left: 83%; bottom: calc(100% - 60px); }
+
+.uiv-tip :is(.uiv-tip-copy, .uiv-tip-bubble) {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--motion-short), transform var(--motion-short) var(--ease-enter),
+    visibility 0s linear var(--motion-short);
+}
+
+.uiv-tip[data-open] :is(.uiv-tip-copy, .uiv-tip-bubble) {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+:root[data-preview="tile"] .uiv-tip { padding-top: 0; }

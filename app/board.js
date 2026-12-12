@@ -21,6 +21,7 @@
   const languageNames = { html: 'HTML', css: 'CSS', js: 'JavaScript' };
   const collectionLabels = {
     all: 'All elements', favorites: 'Favorites', edited: 'Edited elements', variants: 'Variants', motion: 'With motion',
+    upstream: 'Upstream elements',
   };
   const { state: initialState, readable } = read();
 
@@ -76,6 +77,7 @@
       if (collection === 'edited' && !Object.hasOwn(state.overrides, entry.id)) return false;
       if (collection === 'variants' && !entry.variantOf) return false;
       if (collection === 'motion' && !entry.tags.includes('motion')) return false;
+      if (collection === 'upstream' && !entry.upstream) return false;
       if (Object.hasOwn(categories, collection) && entry.category !== collection) return false;
       if (tag && !entry.tags.includes(tag)) return false;
       const haystack = [entry.name, entry.category, entry.description, entry.use, entry.variantOf?.replaceAll('-', ' '), ...entry.tags].join(' ').toLowerCase();
@@ -116,6 +118,7 @@
       navItem('all', 'All elements', 'grid', all.length) +
       navItem('variants', 'Variants', 'variants', all.filter((entry) => entry.variantOf).length) +
       navItem('motion', 'With motion', 'motion', all.filter((entry) => entry.tags.includes('motion')).length) +
+      navItem('upstream', 'Upstream elements', 'archive', all.filter((entry) => entry.upstream).length) +
       navItem('favorites', 'Favorites', 'star', all.filter(({ id }) => favorites.has(id)).length) +
       navItem('edited', 'Edited elements', 'pencil', all.filter(({ id }) => Object.hasOwn(state.overrides, id)).length);
     byId('categories').innerHTML = Object.entries(categories).map(([name, item]) =>
@@ -206,6 +209,7 @@
         edited: 'Open an element and save an edit to see it here.',
         variants: 'Use Create variant in an element’s options to add a related design.',
         motion: 'Elements tagged motion appear here.',
+        upstream: 'Elements with upstream source credits appear here.',
       }[collection] || 'Create an element or pick another category.';
     if (!keepScroll) canvas.scrollTop = 0;
     renderInspector();
@@ -265,7 +269,7 @@
       (variants.length > 1 ? '<div class="inspect-family"><label class="family-picker">Variants<select id="variant-picker">' +
         variants.map((part) => '<option value="' + escape(part.id) + '"' + (part.id === entry.id ? ' selected' : '') + '>' +
           escape(part.name + (part.variantOf ? '' : ' (base)')) + '</option>').join('') + '</select></label>' +
-        '<button type="button" class="button compact" data-action="compare-family" title="Compare this family">' +
+        '<button type="button" class="button compact" data-action="compare-family" aria-label="Compare this family" title="Compare this family">' +
           icon('compare') + '<span>Compare</span></button></div>' : '') +
       '<div class="inspect-content" id="inspect-content"></div>' +
       '<div class="inspect-footer"><button class="button" type="button" data-action="copy">' + icon('copy') +
@@ -300,6 +304,8 @@
           (local ? '<p>Export a library backup to keep these edits on another device.</p>' :
             '<code>components/' + escape(entry.id) + '/</code>')) +
         (entry.variantOf ? section('Base element', '<p>' + escape(variants.find(({ id }) => id === entry.variantOf)?.name || entry.variantOf) + '</p>') : '') +
+        (entry.upstream ? section('Upstream', '<p><a href="' + escape(entry.upstream.url) +
+          '" target="_blank" rel="noopener noreferrer">View original source</a></p>') : '') +
         section('Reuse', '<p>Copy the standalone HTML or use its markup, styles, and behavior in your project.</p>');
     }
     if (activeControl) inspectorBody.querySelector(activeControl)?.focus({ preventScroll: true });

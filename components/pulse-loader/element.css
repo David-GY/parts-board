@@ -1,0 +1,71 @@
+/* Adapted from Uiverse.io by Fadhilmagass. See the Uiverse Galaxy MIT notice. */
+.pl-card {
+  display: grid;
+  justify-items: stretch;
+  gap: calc(8px * var(--spacing-scale, 1));
+  max-width: 236px;
+  margin: 0 auto;
+  padding: calc(10px * var(--spacing-scale, 1));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.pl-stage {
+  min-height: 60px;
+  display: grid;
+  place-items: center;
+  place-content: center;
+  gap: calc(5px * var(--spacing-scale, 1));
+  border-radius: 5px;
+  background: var(--wash);
+}
+
+.pl-dots { display: flex; align-items: center; gap: calc(6px * var(--spacing-scale, 1)); height: 15px; }
+
+.pl-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .55;
+}
+
+.pl-dot:nth-child(2) { --pl-index: 1; background: color-mix(in srgb, var(--accent) 74%, var(--ink)); }
+.pl-dot:nth-child(3) { --pl-index: 2; background: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
+.pl-dot:nth-child(4) { --pl-index: 3; background: color-mix(in srgb, var(--accent) 80%, var(--surface)); }
+.pl-dot:nth-child(5) { --pl-index: 4; }
+
+.pl-card[data-running="true"] .pl-dot {
+  animation: pl-pulse calc(var(--motion-medium) * 4.5) var(--ease-standard)
+    calc(var(--motion-short) * var(--pl-index, 0)) infinite;
+}
+
+.pl-label { color: var(--muted); font-size: 11px; }
+
+.pl-btn {
+  justify-self: end;
+  padding: calc(5px * var(--spacing-scale, 1)) calc(10px * var(--spacing-scale, 1));
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.pl-btn:hover { background: var(--accent-hover); }
+.pl-card[data-running="true"] .pl-btn { background: var(--accent-soft); color: var(--ink); }
+
+@keyframes pl-pulse {
+  0%, 100% { transform: scale(.5); opacity: .4; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+:root[data-motion="reduced"] .pl-card[data-running="true"] .pl-dot { animation: none; }
+:root[data-preview="tile"] .pl-btn { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-card[data-running="true"] .pl-dot { animation: none; }
+}

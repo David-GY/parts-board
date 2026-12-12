@@ -1,0 +1,49 @@
+/* Adapted from Uiverse.io by Satwinder04. See the Uiverse Galaxy MIT notice. */
+.rb-demo {
+  --rb-highlight: color-mix(in srgb, var(--accent) 85%, var(--on-accent));
+  display: grid;
+  place-items: center;
+  gap: calc(9px * var(--spacing-scale, 1));
+}
+
+.rb-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  max-width: 100%;
+  padding: calc(9px * var(--spacing-scale, 1)) calc(16px * var(--spacing-scale, 1));
+  border: 0;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--accent), var(--rb-highlight), var(--accent));
+  background-size: 200% 100%;
+  background-position: 0 0;
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px #17163924;
+  transition: background-position var(--motion-medium) var(--ease-standard);
+}
+
+.rb-btn:hover { background-position: 100% 0; }
+
+.rb-btn::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--rb-diameter, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--on-accent);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+.rb-label { position: relative; z-index: 1; }
+.rb-btn.is-rippling::after { animation: rb-ripple var(--motion-medium) var(--ease-enter); }
+.rb-status { min-height: 1.2em; margin: 0; text-align: center; color: var(--muted); font-size: 11px; }
+
+@keyframes rb-ripple {
+  from { transform: translate(-50%, -50%) scale(0); opacity: .45; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}

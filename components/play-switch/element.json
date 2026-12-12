@@ -1,0 +1,22 @@
+{
+  "id": "play-switch",
+  "name": "Play switch",
+  "description": "Sliding media switch with a morphing play-triangle to stop-square glyph inside the thumb and live playback status readout.",
+  "variantOf": "toggle",
+  "category": "Inputs",
+  "tags": [
+    "uiverse",
+    "motion",
+    "switch",
+    "toggle",
+    "media",
+    "morph"
+  ],
+  "use": "Use for media transport, preview loops, or live stream toggles where play vs. active/stop state benefits from an unmistakable icon morph.",
+  "height": 150,
+  "author": "MuhammadHasann · Uiverse Galaxy, adapted by Gemini 4 Carbon",
+  "upstream": {
+    "notice": "uiverse-galaxy",
+    "url": "https://github.com/uiverse-io/galaxy/blob/adbd2ad/Toggle-switches/MuhammadHasann_popular-seahorse-73.html"
+  }
+}

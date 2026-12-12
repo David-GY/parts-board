@@ -1,0 +1,102 @@
+.mg-demo {
+  --mg-gap: calc(8px * var(--spacing-scale, 1));
+  padding: calc(11px * var(--spacing-scale, 1));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.mg-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mg-gap);
+  margin-bottom: var(--mg-gap);
+}
+
+.mg-count { color: var(--muted); font-size: 10px; }
+.mg-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mg-wrap { container-type: inline-size; }
+
+.mg-layout {
+  --mg-columns: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--mg-columns), minmax(0, 1fr));
+  align-items: start;
+  gap: var(--mg-gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@container (max-width: 236px) {
+  .mg-layout { --mg-columns: 2; }
+}
+
+.mg-layout[data-ready] { display: block; }
+
+.mg-item {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  min-height: var(--mg-card-height);
+  padding: calc(6px * var(--spacing-scale, 1));
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  background: var(--wash);
+  font-size: 10px;
+  font-weight: 640;
+}
+
+.mg-item::before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 3px;
+  top: 7px;
+  left: calc(6px * var(--spacing-scale, 1));
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.mg-item[data-featured] { background: var(--accent-soft); }
+
+.mg-layout[data-ready] > .mg-item {
+  width: calc((100% - 2px) / var(--mg-columns) - var(--mg-gap));
+  transition: transform var(--motion-medium) var(--ease-enter);
+}
+
+.mg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(5px * var(--spacing-scale, 1));
+  margin-top: calc(4px * var(--spacing-scale, 1));
+}
+
+.mg-actions button {
+  padding: calc(4px * var(--spacing-scale, 1)) calc(7px * var(--spacing-scale, 1));
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.mg-actions [data-mg-move] { color: var(--accent); }
+.mg-actions button:hover:not(:disabled) { background: var(--accent-soft); }
+.mg-actions button:disabled { opacity: .5; }
+
+:root[data-preview="tile"] .mg-actions { display: none; }
+:root[data-preview="tile"] .mg-item { min-height: calc(var(--mg-card-height) * .66); }

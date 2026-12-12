@@ -1,0 +1,15 @@
+{
+  "id": "masonry-grid",
+  "name": "Masonry grid",
+  "category": "Display",
+  "description": "Variable-height cards animate into place as you add, remove, or reorder items.",
+  "tags": ["magic-grid", "layout", "masonry", "motion"],
+  "use": "Use it for visual collections with uneven card heights and a natural reading order in the markup.",
+  "height": 324,
+  "author": "OpenAI Codex with Emmanuel Olaojo’s Magic Grid",
+  "runtime": "magic-grid",
+  "upstream": {
+    "notice": "magic-grid",
+    "url": "https://github.com/e-oj/Magic-Grid"
+  }
+}

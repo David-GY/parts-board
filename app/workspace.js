@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const { entries: defaults, tokens } = window.PARTS_CATALOG;
+  const { entries: defaults, tokens, runtimes = {}, notices = {} } = window.PARTS_CATALOG;
   const tuningTools = window.partsTuning;
   const existing = new Map(defaults.map((entry) => [entry.id, entry]));
   const categories = {
@@ -41,6 +41,9 @@
   function normalizeEntry(entry) {
     if (!entry || !validId(entry.id) || !Object.hasOwn(categories, entry.category) ||
         (entry.variantOf != null && (!validId(entry.variantOf) || entry.variantOf === entry.id)) ||
+        (entry.runtime != null && (!Object.hasOwn(runtimes, entry.runtime) || entry.upstream?.notice !== entry.runtime)) ||
+        (entry.upstream != null && (!Object.hasOwn(notices, entry.upstream.notice) ||
+          !text(entry.upstream.url, 500) || !/^https:\/\/\S+$/.test(entry.upstream.url))) ||
         !text(entry.name, 80)?.trim() || !text(entry.html, 200000)?.trim() ||
         text(entry.css, 200000) === null || text(entry.js, 200000) === null ||
         text(entry.description, 240) === null || text(entry.use, 420) === null ||
@@ -64,6 +67,8 @@
       editedAt: Number.isFinite(entry.editedAt) ? entry.editedAt : 0,
       ...(entry.variantOf ? { variantOf: entry.variantOf } : {}),
       ...(entry.tuning ? { tuning: tuningTools.normalize(entry.tuning) } : {}),
+      ...(entry.runtime ? { runtime: entry.runtime } : {}),
+      ...(entry.upstream ? { upstream: { notice: entry.upstream.notice, url: entry.upstream.url } } : {}),
     };
   }
 
@@ -166,13 +171,17 @@
     const previewAttributes = tile ? ' data-preview="tile" style="--tile-scale:' + tileScale + '"' : '';
     const appearance = tuning || liveControls
       ? '<style id="parts-tuning">' + tuningTools.stylesheet(tuning) + '</style>\n' : '';
-    return '<!doctype html>\n<html lang="en" data-theme="' + theme + '"' +
+    const credits = entry.upstream
+      ? '<!--\nSource: ' + entry.upstream.url.replaceAll('-->', '--&gt;') + '\n\n' + notices[entry.upstream.notice] + '\n-->\n' : '';
+    const runtime = entry.runtime ? '\n<script>\n' + protect(runtimes[entry.runtime], 'script') + '\n</script>' : '';
+    return '<!doctype html>\n' + credits + '<html lang="en" data-theme="' + theme + '"' +
       (reduceMotion ? ' data-motion="reduced"' : '') + previewAttributes + '>\n<head>\n' +
       '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
       head + diagnostics + '<title>' + escape(entry.name) + '</title>\n<style>\n' + tokens.trim() + '\n\n' +
       protect(entry.css, 'style') + '\n</style>\n' + appearance + (liveControls ? previewControls : '') +
       '</head>\n<body>\n<main class="specimen">\n' +
-      entry.html + '\n</main>' + (entry.js.trim() ? '\n<script>\n' + protect(entry.js, 'script') + '\n</script>' : '') + '\n</body>\n</html>\n';
+      entry.html + '\n</main>' + runtime +
+      (entry.js.trim() ? '\n<script>\n' + protect(entry.js, 'script') + '\n</script>' : '') + '\n</body>\n</html>\n';
   }
 
   function frameFor(entry, { tile = false, theme = 'light', reportErrors = false, reduceMotion = false,

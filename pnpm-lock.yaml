@@ -1,0 +1,22 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      magic-grid:
+        specifier: 3.4.7
+        version: 3.4.7
+
+packages:
+
+  magic-grid@3.4.7:
+    resolution: {integrity: sha512-SPy2dmzAzBr8AysPXH6gT9bE9PYIFX/ZQCf/XRojXFnuyFeHkITV2gp6j/7msrcqSDt6Tu+XUtLfQF79Ugc6/g==}
+
+snapshots:
+
+  magic-grid@3.4.7: {}

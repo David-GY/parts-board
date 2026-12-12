@@ -1,0 +1,21 @@
+{
+  "id": "pulse-loader",
+  "name": "Pulse loader",
+  "description": "Five staggered pulsing dots with manual Start/Stop session control, live elapsed timer, and reduced-motion static Loading fallback.",
+  "variantOf": "skeleton",
+  "category": "Feedback",
+  "tags": [
+    "uiverse",
+    "motion",
+    "loader",
+    "feedback",
+    "progress"
+  ],
+  "use": "Use for inline or card-level async loading states where users or demos need explicit start, pause, and reduced-motion-safe feedback.",
+  "height": 170,
+  "author": "Fadhilmagass · Uiverse Galaxy, adapted by Gemini 4 Neon",
+  "upstream": {
+    "notice": "uiverse-galaxy",
+    "url": "https://github.com/uiverse-io/galaxy/blob/adbd2ad/loaders/Fadhilmagass_bad-firefox-25.html"
+  }
+}
