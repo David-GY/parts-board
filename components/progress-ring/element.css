@@ -1,5 +1,4 @@
 .pr-card {
-  --pr-val: 65;
   width: min(100%, 260px);
   margin: 0 auto;
   padding: calc(14px * var(--spacing-scale, 1));
@@ -33,10 +32,10 @@
 .pr-arc {
   stroke: var(--accent);
   stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--pr-val));
+  stroke-dasharray: 100px 100px;
+  stroke-dashoffset: 35px;
   transition:
-    stroke-dashoffset var(--motion-medium) var(--ease-enter),
+    stroke-dashoffset var(--motion-glide) var(--ease-glide),
     stroke var(--motion-short) var(--ease-standard);
 }
 .pr-card[data-pr-complete="true"] .pr-arc {
@@ -64,6 +63,7 @@
 }
 .pr-controls {
   display: flex;
+  flex-wrap: wrap;
   gap: calc(6px * var(--spacing-scale, 1));
   width: 100%;
   justify-content: center;
@@ -77,7 +77,7 @@
   font-size: 12px;
   font-weight: 600;
   padding: calc(5px * var(--spacing-scale, 1))
-    calc(11px * var(--spacing-scale, 1));
+    min(3vw, calc(11px * var(--spacing-scale, 1)));
   cursor: pointer;
   transition:
     transform var(--motion-quick) var(--ease-standard),
@@ -102,6 +102,7 @@
 }
 .pr-note {
   margin: 0;
+  text-align: center;
   font-size: 12px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;

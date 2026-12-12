@@ -11,6 +11,6 @@
     "motion"
   ],
   "use": "Use to visualize goal completion with an SVG ring that stays synchronized with accessible progress attributes.",
-  "height": 232,
+  "height": 284,
   "author": "Google Gemini 4 Neon"
 }
