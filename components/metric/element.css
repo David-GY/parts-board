@@ -2,7 +2,8 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 14px 16px;
+  padding: calc(14px * var(--spacing-scale, 1))
+    calc(16px * var(--spacing-scale, 1));
   box-shadow: 0 1px 2px rgba(32, 34, 56, 0.04);
 }
 .pb-metric-head {
@@ -10,8 +11,8 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
+  gap: calc(6px * var(--spacing-scale, 1));
+  margin-bottom: calc(6px * var(--spacing-scale, 1));
 }
 .pb-metric-label {
   font-size: 12px;
@@ -24,7 +25,8 @@
   font-weight: 600;
   color: var(--success);
   background: var(--success-soft);
-  padding: 2px 7px;
+  padding: calc(2px * var(--spacing-scale, 1))
+    calc(7px * var(--spacing-scale, 1));
   border-radius: 999px;
   font-variant-numeric: tabular-nums;
 }
@@ -34,14 +36,14 @@
   line-height: 1.15;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  margin-bottom: 10px;
+  margin-bottom: calc(10px * var(--spacing-scale, 1));
 }
 .pb-metric-bar {
   height: 5px;
   border-radius: 999px;
   background: var(--wash);
   overflow: hidden;
-  margin-bottom: 8px;
+  margin-bottom: calc(8px * var(--spacing-scale, 1));
 }
 .pb-metric-fill {
   display: block;

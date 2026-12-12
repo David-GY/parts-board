@@ -1,0 +1,64 @@
+<div class="sample sm-preview">
+  <div class="sm-root" data-open="false">
+    <button
+      type="button"
+      class="sm-trigger"
+      data-parts-replay
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-controls="sm-list"
+    >
+      <span class="sm-label"
+        >Sort: <strong class="sm-value">Newest first</strong></span
+      ><svg
+        class="sm-caret"
+        width="12"
+        height="12"
+        viewBox="0 0 12 12"
+        aria-hidden="true"
+      >
+        <path
+          d="M2.5 4.5L6 8l3.5-3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <div id="sm-list" class="sm-menu" role="menu" aria-label="Sort order">
+      <button
+        type="button"
+        class="sm-item"
+        role="menuitemradio"
+        aria-checked="true"
+        data-value="Newest first"
+        style="--i: 0"
+      >
+        <span class="sm-item-text">Newest first</span
+        ><span class="sm-dot" aria-hidden="true"></span></button
+      ><button
+        type="button"
+        class="sm-item"
+        role="menuitemradio"
+        aria-checked="false"
+        data-value="Most popular"
+        style="--i: 1"
+      >
+        <span class="sm-item-text">Most popular</span
+        ><span class="sm-dot" aria-hidden="true"></span></button
+      ><button
+        type="button"
+        class="sm-item"
+        role="menuitemradio"
+        aria-checked="false"
+        data-value="A to Z"
+        style="--i: 2"
+      >
+        <span class="sm-item-text">A to Z</span
+        ><span class="sm-dot" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</div>

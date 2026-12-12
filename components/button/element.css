@@ -3,13 +3,14 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: calc(7px * var(--spacing-scale, 1));
   position: relative;
 }
 .pb-button {
   border: 1px solid transparent;
   border-radius: var(--radius);
-  padding: 7px 12px;
+  padding: calc(7px * var(--spacing-scale, 1))
+    calc(12px * var(--spacing-scale, 1));
   font-size: 12px;
   font-weight: 650;
   line-height: 1.35;
@@ -24,7 +25,9 @@
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .pb-button:active { transform: none; }
+  .pb-button:active {
+    transform: none;
+  }
 }
 .pb-button--primary {
   background: var(--accent);

@@ -37,6 +37,18 @@
   let draggingId = null;
   let returnFocus = null;
   let editorFocus = null;
+  let tunedVariant = null;
+  const comparisonRoot = byId('comparison');
+  const comparisonToggle = byId('compare-toggle');
+  const comparison = window.createPartsComparison({
+    root: comparisonRoot,
+    list: () => elements(state),
+    state: () => state,
+    persistSlots: (slots) => commit({ ...state, compareSlots: slots.map((slot) => ({ ...slot })) }),
+    setOpen: setComparisonMode,
+    notify,
+    save: openTunedVariant,
+  });
 
   function notify(message) {
     const notice = byId('notice');
@@ -76,6 +88,20 @@
 
   function scopeName() {
     return collectionLabels[collection] || collection;
+  }
+
+  function setComparisonMode(open) {
+    comparisonRoot.hidden = !open;
+    canvas.hidden = open;
+    document.querySelector('.board-bottom').hidden = open;
+    document.querySelector('.workspace').classList.toggle('comparing', open);
+    comparisonToggle.setAttribute('aria-pressed', String(open));
+    comparisonToggle.setAttribute('aria-label', open ? 'Back to library' : 'Compare');
+    comparisonToggle.querySelector('.hide-small').textContent = open ? 'Back to library' : 'Compare';
+    byId('collection-title').textContent = open ? 'Whiteboard' : scopeName();
+    byId('result-count').hidden = open;
+    inspector.classList.remove('open');
+    comparisonToggle.focus({ preventScroll: true });
   }
 
   function navItem(id, name, glyph, count) {
@@ -161,7 +187,7 @@
 
     const shown = results.length;
     const filtered = Boolean(search.value.trim() || tagFilter.value);
-    byId('collection-title').textContent = scopeName();
+    byId('collection-title').textContent = comparisonRoot.hidden ? scopeName() : 'Whiteboard';
     byId('result-count').textContent = shown;
     byId('result-count').setAttribute('aria-label', shown + (shown === 1 ? ' element' : ' elements'));
     byId('filter-dot').hidden = !tagFilter.value && sort.value === 'board';
@@ -236,9 +262,11 @@
       '<div class="inspect-tabs" role="group" aria-label="Inspector view">' +
       ['preview', 'code', 'details'].map((tab) => '<button type="button" data-tab="' + tab + '" aria-pressed="' + (tab === inspectorTab) +
         '">' + tab[0].toUpperCase() + tab.slice(1) + '</button>').join('') + '</div>' +
-      (variants.length > 1 ? '<label class="family-picker">Variants<select id="variant-picker">' +
+      (variants.length > 1 ? '<div class="inspect-family"><label class="family-picker">Variants<select id="variant-picker">' +
         variants.map((part) => '<option value="' + escape(part.id) + '"' + (part.id === entry.id ? ' selected' : '') + '>' +
-          escape(part.name + (part.variantOf ? '' : ' (base)')) + '</option>').join('') + '</select></label>' : '') +
+          escape(part.name + (part.variantOf ? '' : ' (base)')) + '</option>').join('') + '</select></label>' +
+        '<button type="button" class="button compact" data-action="compare-family" title="Compare this family">' +
+          icon('compare') + '<span>Compare</span></button></div>' : '') +
       '<div class="inspect-content" id="inspect-content"></div>' +
       '<div class="inspect-footer"><button class="button" type="button" data-action="copy">' + icon('copy') +
       'Copy HTML</button><button class="button primary" type="button" data-action="edit">' + icon('pencil') +
@@ -278,6 +306,7 @@
   }
 
   function setCollection(id) {
+    comparison.close();
     collection = id;
     sidebar.classList.remove('open');
     byId('toggle-nav').setAttribute('aria-expanded', 'false');
@@ -310,6 +339,7 @@
   }
 
   function showElement(id, { keepFilters = false, keepTab = false } = {}) {
+    comparison.close();
     selectedId = id;
     if (!keepFilters) {
       collection = 'all';
@@ -341,6 +371,11 @@
     if (action === 'favorite') toggleFavorite(entry.id);
     if (action === 'edit') openEditor(entry);
     if (action === 'create-variant') openEditor(entry, { asVariant: true });
+    if (action === 'compare-family') {
+      const family = variantsFor(entry);
+      const other = family.find((part) => part.id !== entry.id);
+      comparison.open([entry.id, other?.id]);
+    }
     if (action === 'close') closeInspector();
     if (action === 'reset-preview') renderInspector();
     if (action === 'motion-pref') {
@@ -396,6 +431,41 @@
     if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
     else tiles.querySelector('.selected .tile-select')?.focus({ preventScroll: true });
   }
+
+  function openTunedVariant(entry, tuning) {
+    tunedVariant = { entry, tuning };
+    const name = byId('tuned-name');
+    name.value = entry.name.slice(0, 74) + ' tuned';
+    byId('save-tuned').showModal();
+    name.select();
+  }
+
+  byId('cancel-tuned').addEventListener('click', () => byId('save-tuned').close());
+  byId('save-tuned').addEventListener('close', () => { tunedVariant = null; });
+  byId('save-tuned-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const nameField = byId('tuned-name');
+    const name = nameField.value.trim();
+    if (!tunedVariant || !name) {
+      nameField.focus();
+      return;
+    }
+    const { entry, tuning } = tunedVariant;
+    const id = makeId(name);
+    const saved = normalizeEntry({
+      ...entry, id, name, variantOf: entry.variantOf || entry.id,
+      tuning, author: 'User-created', editedAt: Date.now(),
+    });
+    commit({ ...state, overrides: { ...state.overrides, [id]: saved } }, 'Saved ' + name + ' to Variants.');
+    byId('save-tuned').close();
+    renderBoard({ keepScroll: true });
+    comparison.refreshChoices();
+  });
+
+  comparisonToggle.addEventListener('click', () => {
+    if (comparisonRoot.hidden) comparison.open();
+    else comparison.close();
+  });
 
   function openEditor(entry = null, { asVariant = false } = {}) {
     editorFocus = document.activeElement;
@@ -607,7 +677,13 @@
   }
   tiles.addEventListener('dragend', cleanDrag);
 
-  search.addEventListener('input', () => renderBoard());
+  search.addEventListener('input', () => {
+    if (!comparisonRoot.hidden) {
+      comparison.close();
+      search.focus({ preventScroll: true });
+    }
+    renderBoard();
+  });
   tagFilter.addEventListener('change', () => {
     byId('filter-menu').open = false;
     byId('filter-menu').querySelector('summary').focus();
@@ -653,8 +729,9 @@
     try {
       if (file.size > 25_000_000) throw new Error('This backup exceeds the 25 MB import limit.');
       const imported = fromBackup(JSON.parse(await file.text()));
-      const customized = Object.keys(state.overrides).length || state.removed.length || state.order.length || state.favorites.length;
+      const customized = Object.keys(state.overrides).length || state.removed.length || state.order.length || state.favorites.length || state.compareSlots.length;
       if (customized && !window.confirm('Replace your current workspace with this backup?')) return;
+      comparison.close();
       commit(imported, 'Library backup imported.');
       collection = 'all';
       resetFilters();

@@ -2,13 +2,14 @@
   position: relative;
   width: fit-content;
   max-width: 100%;
-  margin: 42px auto 0;
+  margin: calc(42px * var(--spacing-scale, 1)) auto 0;
 }
 .fb-tip-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
+  gap: calc(6px * var(--spacing-scale, 1));
+  padding: calc(6px * var(--spacing-scale, 1))
+    calc(11px * var(--spacing-scale, 1));
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--wash);
@@ -28,7 +29,8 @@
   transform: translateX(-50%);
   width: max-content;
   max-width: 156px;
-  padding: 6px 9px;
+  padding: calc(6px * var(--spacing-scale, 1))
+    calc(9px * var(--spacing-scale, 1));
   border-radius: 6px;
   background: var(--ink);
   color: var(--on-ink);

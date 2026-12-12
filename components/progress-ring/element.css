@@ -2,14 +2,14 @@
   --pr-val: 65;
   width: min(100%, 260px);
   margin: 0 auto;
-  padding: 14px;
+  padding: calc(14px * var(--spacing-scale, 1));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: calc(12px * var(--spacing-scale, 1));
 }
 .pr-ring-wrap {
   position: relative;
@@ -48,7 +48,7 @@
   display: grid;
   place-content: center;
   text-align: center;
-  gap: 2px;
+  gap: calc(2px * var(--spacing-scale, 1));
 }
 .pr-pct {
   font-size: 22px;
@@ -64,7 +64,7 @@
 }
 .pr-controls {
   display: flex;
-  gap: 6px;
+  gap: calc(6px * var(--spacing-scale, 1));
   width: 100%;
   justify-content: center;
 }
@@ -76,7 +76,8 @@
   font: inherit;
   font-size: 12px;
   font-weight: 600;
-  padding: 5px 11px;
+  padding: calc(5px * var(--spacing-scale, 1))
+    calc(11px * var(--spacing-scale, 1));
   cursor: pointer;
   transition:
     transform var(--motion-quick) var(--ease-standard),
@@ -106,10 +107,20 @@
   font-variant-numeric: tabular-nums;
 }
 :root[data-preview="tile"] .pr-controls,
-:root[data-preview="tile"] .pr-note { display: none; }
-:root[data-preview="tile"] .pr-card { padding: 6px; }
-:root[data-preview="tile"] .pr-ring-wrap { width: 86px; height: 86px; }
-:root[data-preview="tile"] .pr-svg { width: 100%; height: auto; }
+:root[data-preview="tile"] .pr-note {
+  display: none;
+}
+:root[data-preview="tile"] .pr-card {
+  padding: 6px;
+}
+:root[data-preview="tile"] .pr-ring-wrap {
+  width: 86px;
+  height: 86px;
+}
+:root[data-preview="tile"] .pr-svg {
+  width: 100%;
+  height: auto;
+}
 @media (prefers-reduced-motion: reduce) {
   .pr-btn:active:not(:disabled) {
     transform: none;

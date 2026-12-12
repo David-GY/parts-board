@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="app/board.css">
   <script defer src="app/icons.js"></script>
   <script defer src="app/catalog.js"></script>
+  <script defer src="app/tuning.js"></script>
   <script defer src="app/workspace.js"></script>
+  <script defer src="app/compare.js"></script>
   <script defer src="app/board.js"></script>
 </head>
 <body>
@@ -55,6 +57,7 @@
       <div class="board-tools">
         <div class="results-heading"><h2 id="collection-title">All elements</h2><span id="result-count" class="count" aria-live="polite"></span></div>
         <div class="board-controls">
+          <button class="button" type="button" id="compare-toggle" aria-label="Compare" aria-controls="comparison" aria-pressed="false"><span data-icon="compare" aria-hidden="true"></span><span class="hide-small">Compare</span></button>
           <details id="filter-menu" class="menu-popover">
             <summary class="button" title="Filter and sort"><span data-icon="filter" aria-hidden="true"></span><span class="hide-small">Filter</span><span id="filter-dot" class="filter-dot" hidden></span></summary>
             <div class="menu-items filter-items">
@@ -78,6 +81,7 @@
           <button class="button" type="button" id="clear-search">Show all elements</button>
         </section>
       </div>
+      <section id="comparison" class="comparison" aria-label="Variant comparison" hidden></section>
       <div class="board-bottom">
         <span class="board-hint"><span data-icon="board" aria-hidden="true"></span><span id="board-hint-text">Board view</span></span>
         <div class="zoom" role="group" aria-label="Board zoom">
@@ -91,6 +95,15 @@
       <div id="inspector-body"></div>
     </aside>
   </div>
+  <dialog id="save-tuned" aria-labelledby="save-tuned-title">
+    <form id="save-tuned-form" class="confirmation">
+      <h2 id="save-tuned-title">Save as variant</h2>
+      <p>This adds a reusable element with the settings from this preview.</p>
+      <label for="tuned-name">Variant name</label>
+      <input id="tuned-name" required maxlength="80" autocomplete="off">
+      <div><button id="cancel-tuned" type="button" class="button">Cancel</button><button type="submit" class="button primary">Save variant</button></div>
+    </form>
+  </dialog>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="editor-form">
       <header class="editor-header">

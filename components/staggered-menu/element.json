@@ -1,0 +1,17 @@
+{
+  "id": "staggered-menu",
+  "name": "Staggered menu",
+  "description": "Sort dropdown whose three options enter with a short token-driven stagger and exit with a crisp directional sweep.",
+  "variantOf": "dropdown-menu",
+  "category": "Navigation",
+  "tags": [
+    "motion",
+    "dropdown",
+    "stagger",
+    "sort",
+    "keyboard"
+  ],
+  "use": "Sort controls where sequential item arrival reinforces reading order while keeping repeated opens fast and interruptible.",
+  "height": 285,
+  "author": "Google Gemini 4 Neon"
+}

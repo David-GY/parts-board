@@ -7,7 +7,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: calc(8px * var(--spacing-scale, 1));
   color: var(--ink);
   font-size: 13px;
   line-height: 1.35;
@@ -16,7 +16,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: calc(8px * var(--spacing-scale, 1));
 }
 .pb-ut-kicker {
   font-size: 11px;
@@ -25,7 +25,8 @@
 }
 .pb-ut-badge {
   font-size: 10px;
-  padding: 1px 6px;
+  padding: calc(1px * var(--spacing-scale, 1))
+    calc(6px * var(--spacing-scale, 1));
   border-radius: 999px;
   background: var(--wash);
   color: var(--muted);
@@ -35,8 +36,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: calc(10px * var(--spacing-scale, 1));
+  padding: calc(10px * var(--spacing-scale, 1))
+    calc(12px * var(--spacing-scale, 1));
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius, 10px);
@@ -85,7 +87,8 @@
   transform: scale(0.96);
 }
 .pb-ut-btn {
-  padding: 5px 10px;
+  padding: calc(5px * var(--spacing-scale, 1))
+    calc(10px * var(--spacing-scale, 1));
   font-size: 12px;
   font-weight: 500;
   color: var(--ink);
@@ -99,11 +102,14 @@
   display: flex;
   align-items: center;
 }
-:root[data-preview="tile"] .pb-ut-dock { display: none; }
+:root[data-preview="tile"] .pb-ut-dock {
+  display: none;
+}
 .pb-ut-note {
   margin: 0;
   width: 100%;
-  padding: 8px 10px;
+  padding: calc(8px * var(--spacing-scale, 1))
+    calc(10px * var(--spacing-scale, 1));
   font-size: 11px;
   color: var(--muted);
   background: var(--wash);
@@ -124,8 +130,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 6px 8px 6px 11px;
+  gap: calc(8px * var(--spacing-scale, 1));
+  padding: calc(6px * var(--spacing-scale, 1))
+    calc(8px * var(--spacing-scale, 1)) calc(6px * var(--spacing-scale, 1))
+    calc(11px * var(--spacing-scale, 1));
   background: var(--surface);
   border: 1px solid var(--accent);
   border-radius: var(--radius, 10px);
@@ -159,11 +167,12 @@
 .pb-ut-actions {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: calc(5px * var(--spacing-scale, 1));
   flex-shrink: 0;
 }
 .pb-ut-undo {
-  padding: 4px 9px;
+  padding: calc(4px * var(--spacing-scale, 1))
+    calc(9px * var(--spacing-scale, 1));
   font-size: 12px;
   font-weight: 600;
   background: var(--accent);
@@ -193,7 +202,7 @@
   width: 1px;
   height: 1px;
   padding: 0;
-  margin: -1px;
+  margin: calc(-1px * var(--spacing-scale, 1));
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;

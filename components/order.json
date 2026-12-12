@@ -31,5 +31,8 @@
   "accordion",
   "empty-state",
   "tooltip",
-  "dropdown-menu"
+  "dropdown-menu",
+  "popover-menu",
+  "staggered-menu",
+  "disclosure-menu"
 ]

@@ -3,14 +3,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: calc(8px * var(--spacing-scale, 1));
 }
 .pb-avatar-stack {
   display: flex;
   align-items: center;
   list-style: none;
   margin: 0;
-  padding: 2px 0;
+  padding: calc(2px * var(--spacing-scale, 1)) 0;
 }
 .pb-avatar {
   position: relative;
@@ -31,7 +31,7 @@
     box-shadow var(--motion-short) var(--ease-standard);
 }
 .pb-avatar + .pb-avatar {
-  margin-left: -10px;
+  margin-left: calc(-10px * var(--spacing-scale, 1));
 }
 .pb-avatar:hover,
 .pb-avatar:focus-visible {

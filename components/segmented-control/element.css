@@ -6,7 +6,7 @@
   color: var(--ink);
 }
 .pb-seg__legend {
-  margin-bottom: 6px;
+  margin-bottom: calc(6px * var(--spacing-scale, 1));
   padding: 0;
   color: var(--muted);
   font-size: 12px;
@@ -14,8 +14,8 @@
 }
 .pb-seg__track {
   display: flex;
-  gap: 2px;
-  padding: 3px;
+  gap: calc(2px * var(--spacing-scale, 1));
+  padding: calc(3px * var(--spacing-scale, 1));
   background: var(--wash);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -36,7 +36,8 @@
 }
 .pb-seg__opt span {
   display: block;
-  padding: 6px 6px;
+  padding: calc(6px * var(--spacing-scale, 1))
+    calc(6px * var(--spacing-scale, 1));
   border-radius: calc(var(--radius) - 3px);
   color: var(--muted);
   font-size: 13px;
@@ -64,7 +65,7 @@
   outline-offset: 2px;
 }
 .pb-seg__note {
-  margin: 8px 0 0;
+  margin: calc(8px * var(--spacing-scale, 1)) 0 0;
   color: var(--muted);
   font-size: 12px;
 }

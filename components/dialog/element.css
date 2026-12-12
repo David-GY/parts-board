@@ -5,10 +5,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: calc(6px * var(--spacing-scale, 1));
 }
 .fb-dialog-trigger {
-  padding: 7px 14px;
+  padding: calc(7px * var(--spacing-scale, 1))
+    calc(14px * var(--spacing-scale, 1));
   border: 1px solid #cfc9fb;
   border-radius: var(--radius);
   background: var(--accent-soft);
@@ -43,7 +44,8 @@
   animation: pb-enter var(--motion-medium) var(--ease-enter);
 }
 .fb-dialog__panel {
-  padding: 13px 14px;
+  padding: calc(13px * var(--spacing-scale, 1))
+    calc(14px * var(--spacing-scale, 1));
 }
 .fb-dialog__title {
   margin: 0;
@@ -52,7 +54,8 @@
   line-height: 1.3;
 }
 .fb-dialog__desc {
-  margin: 5px 0 12px;
+  margin: calc(5px * var(--spacing-scale, 1)) 0
+    calc(12px * var(--spacing-scale, 1));
   font-size: 12.5px;
   line-height: 1.4;
   color: var(--muted);
@@ -61,10 +64,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 6px;
+  gap: calc(6px * var(--spacing-scale, 1));
 }
 .fb-dialog__btn {
-  padding: 6px 11px;
+  padding: calc(6px * var(--spacing-scale, 1))
+    calc(11px * var(--spacing-scale, 1));
   border-radius: 6px;
   font-size: 12.5px;
   font-weight: 600;

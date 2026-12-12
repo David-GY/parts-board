@@ -1,7 +1,7 @@
 .fb-skeleton {
   position: relative;
   width: 100%;
-  padding: 12px;
+  padding: calc(12px * var(--spacing-scale, 1));
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -11,7 +11,7 @@
   width: 1px;
   height: 1px;
   padding: 0;
-  margin: -1px;
+  margin: calc(-1px * var(--spacing-scale, 1));
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -20,7 +20,7 @@
 .fb-skeleton__top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(10px * var(--spacing-scale, 1));
 }
 .fb-skeleton__avatar {
   flex-shrink: 0;
@@ -35,13 +35,13 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: calc(6px * var(--spacing-scale, 1));
 }
 .fb-skeleton__lines {
-  margin-top: 11px;
+  margin-top: calc(11px * var(--spacing-scale, 1));
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: calc(6px * var(--spacing-scale, 1));
 }
 .fb-skeleton__bar {
   display: block;

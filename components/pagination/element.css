@@ -3,12 +3,12 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: calc(4px * var(--spacing-scale, 1));
   color: var(--ink);
 }
 .pb-pager__pages {
   display: flex;
-  gap: 4px;
+  gap: calc(4px * var(--spacing-scale, 1));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -20,7 +20,7 @@
   justify-content: center;
   min-width: 30px;
   height: 30px;
-  padding: 0 6px;
+  padding: 0 calc(6px * var(--spacing-scale, 1));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -68,7 +68,7 @@
 }
 .pb-pager__status {
   flex-basis: 100%;
-  margin: 4px 0 0;
+  margin: calc(4px * var(--spacing-scale, 1)) 0 0;
   color: var(--muted);
   font-size: 12px;
   text-align: center;

@@ -1,11 +1,11 @@
 .bs {
   display: grid;
-  gap: 10px;
+  gap: calc(10px * var(--spacing-scale, 1));
   width: 100%;
   color: var(--ink);
 }
 .bs-card {
-  padding: 12px;
+  padding: calc(12px * var(--spacing-scale, 1));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -18,18 +18,19 @@
   color: var(--muted);
 }
 .bs-title {
-  margin: 2px 0 0;
+  margin: calc(2px * var(--spacing-scale, 1)) 0 0;
   font-size: 15px;
   font-weight: 700;
 }
 .bs-sub {
-  margin: 2px 0 0;
+  margin: calc(2px * var(--spacing-scale, 1)) 0 0;
   font-size: 13px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 .bs-open {
-  padding: 9px 14px;
+  padding: calc(9px * var(--spacing-scale, 1))
+    calc(14px * var(--spacing-scale, 1));
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -109,7 +110,7 @@
 }
 .bs-form {
   display: grid;
-  gap: 10px;
+  gap: calc(10px * var(--spacing-scale, 1));
   padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px));
 }
 .bs-grip {
@@ -120,7 +121,7 @@
   background: var(--line);
 }
 .bs-heading {
-  margin: 4px 0 0;
+  margin: calc(4px * var(--spacing-scale, 1)) 0 0;
   font-size: 16px;
 }
 .bs-hint {
@@ -130,12 +131,13 @@
 }
 .bs-actions {
   display: grid;
-  gap: 6px;
+  gap: calc(6px * var(--spacing-scale, 1));
 }
 .bs-actions button {
   display: grid;
-  gap: 2px;
-  padding: 10px 12px;
+  gap: calc(2px * var(--spacing-scale, 1));
+  padding: calc(10px * var(--spacing-scale, 1))
+    calc(12px * var(--spacing-scale, 1));
   text-align: left;
   font: inherit;
   font-size: 14px;
@@ -164,7 +166,7 @@
   transform: scale(0.98);
 }
 .bs-cancel {
-  padding: 10px;
+  padding: calc(10px * var(--spacing-scale, 1));
   font: inherit;
   font-size: 14px;
   font-weight: 600;

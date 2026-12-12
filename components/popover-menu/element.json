@@ -1,0 +1,17 @@
+{
+  "id": "popover-menu",
+  "name": "Popover menu",
+  "description": "Small popover menu attached to its trigger. It scales up from the trigger corner when it opens and shrinks back with a quicker fade when it closes. It has three quick actions, full keyboard support and a message confirming the choice.",
+  "variantOf": "dropdown-menu",
+  "category": "Navigation",
+  "tags": [
+    "motion",
+    "dropdown",
+    "popover",
+    "menu",
+    "keyboard"
+  ],
+  "use": "Compact action menus anchored to a toolbar button or card.",
+  "height": 285,
+  "author": "Anthropic Claude Opus 5.5"
+}

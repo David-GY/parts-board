@@ -1,0 +1,84 @@
+<div class="sample">
+  <div class="dm-root" data-open="false">
+    <div class="dm-head">
+      <span class="dm-eyebrow">Filter queue</span
+      ><button
+        type="button"
+        class="dm-trigger"
+        data-parts-replay
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="dm-panel"
+      >
+        <span class="dm-trig-text"
+          ><span class="dm-dot" aria-hidden="true"></span
+          ><span class="dm-current">Active review</span></span
+        ><svg
+          class="dm-chev"
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.25 5.25L7 9L10.75 5.25"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+    <div class="dm-fold" id="dm-panel">
+      <div class="dm-fold-inner">
+        <div class="dm-menu" role="menu" aria-label="Queue filter">
+          <button
+            type="button"
+            class="dm-item"
+            role="menuitemradio"
+            aria-checked="true"
+            data-val="Active review"
+            data-tone="accent"
+            style="--i: 0"
+          >
+            <span class="dm-check" aria-hidden="true"></span
+            ><span class="dm-copy"
+              ><span class="dm-label">Active review</span
+              ><span class="dm-meta">12 open items</span></span
+            ></button
+          ><button
+            type="button"
+            class="dm-item"
+            role="menuitemradio"
+            aria-checked="false"
+            data-val="Needs sign-off"
+            data-tone="ink"
+            style="--i: 1"
+          >
+            <span class="dm-check" aria-hidden="true"></span
+            ><span class="dm-copy"
+              ><span class="dm-label">Needs sign-off</span
+              ><span class="dm-meta">4 awaiting lead</span></span
+            ></button
+          ><button
+            type="button"
+            class="dm-item"
+            role="menuitemradio"
+            aria-checked="false"
+            data-val="Archived"
+            data-tone="muted"
+            style="--i: 2"
+          >
+            <span class="dm-check" aria-hidden="true"></span
+            ><span class="dm-copy"
+              ><span class="dm-label">Archived</span
+              ><span class="dm-meta">38 resolved</span></span
+            >
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

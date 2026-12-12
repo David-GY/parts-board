@@ -1,13 +1,13 @@
 .fc-card {
   width: min(100%, 272px);
   margin: 0 auto;
-  padding: 14px;
+  padding: calc(14px * var(--spacing-scale, 1));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
   display: grid;
-  gap: 12px;
+  gap: calc(12px * var(--spacing-scale, 1));
 }
 .fc-fieldset {
   border: 0;
@@ -19,13 +19,13 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
-  margin-bottom: 10px;
+  margin-bottom: calc(10px * var(--spacing-scale, 1));
   padding: 0;
 }
 .fc-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: calc(8px * var(--spacing-scale, 1));
 }
 .fc-chip {
   position: relative;
@@ -42,8 +42,9 @@
 .fc-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
+  gap: calc(6px * var(--spacing-scale, 1));
+  padding: calc(6px * var(--spacing-scale, 1))
+    calc(11px * var(--spacing-scale, 1));
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--wash);
@@ -90,9 +91,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: calc(8px * var(--spacing-scale, 1));
   min-height: 26px;
-  padding-top: 10px;
+  padding-top: calc(10px * var(--spacing-scale, 1));
   border-top: 1px solid var(--line);
 }
 .fc-status {
@@ -110,7 +111,8 @@
   font: inherit;
   font-size: 12px;
   font-weight: 500;
-  padding: 3px 9px;
+  padding: calc(3px * var(--spacing-scale, 1))
+    calc(9px * var(--spacing-scale, 1));
   cursor: pointer;
   transition:
     transform var(--motion-quick) var(--ease-standard),
@@ -129,8 +131,12 @@
 .fc-clear[hidden] {
   display: none;
 }
-:root[data-preview="tile"] .fc-footer { display: none; }
-:root[data-preview="tile"] .fc-card { padding: 8px; }
+:root[data-preview="tile"] .fc-footer {
+  display: none;
+}
+:root[data-preview="tile"] .fc-card {
+  padding: 8px;
+}
 @media (prefers-reduced-motion: reduce) {
   .fc-pill:active,
   .fc-clear:active {

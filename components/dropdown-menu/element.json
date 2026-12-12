@@ -9,7 +9,7 @@
     "keyboard",
     "motion"
   ],
-  "height": 200,
+  "height": 220,
   "use": "Offer a short list of sort or action choices behind one compact trigger button.",
   "author": "Anthropic Claude Opus 5.5"
 }

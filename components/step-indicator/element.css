@@ -1,6 +1,6 @@
 .si {
   display: grid;
-  gap: 12px;
+  gap: calc(12px * var(--spacing-scale, 1));
   width: 100%;
   color: var(--ink);
 }
@@ -39,7 +39,7 @@
   z-index: 1;
   display: grid;
   justify-items: center;
-  gap: 4px;
+  gap: calc(4px * var(--spacing-scale, 1));
   font-size: 12px;
   color: var(--muted);
 }
@@ -80,7 +80,7 @@
 }
 .si-panel {
   min-height: 54px;
-  padding: 12px;
+  padding: calc(12px * var(--spacing-scale, 1));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -96,7 +96,7 @@
 }
 .si-field {
   display: grid;
-  gap: 6px;
+  gap: calc(6px * var(--spacing-scale, 1));
   font-size: 12px;
   color: var(--muted);
 }
@@ -104,7 +104,8 @@
 .si-field select {
   box-sizing: border-box;
   width: 100%;
-  padding: 7px 9px;
+  padding: calc(7px * var(--spacing-scale, 1))
+    calc(9px * var(--spacing-scale, 1));
   font: inherit;
   font-size: 14px;
   color: var(--ink);
@@ -131,19 +132,24 @@
   font-variant-numeric: tabular-nums;
 }
 .si-note {
-  margin: 6px 0 0;
+  margin: calc(6px * var(--spacing-scale, 1)) 0 0;
   font-size: 11px;
   color: var(--muted);
 }
 .si-actions {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: calc(8px * var(--spacing-scale, 1));
 }
-:root[data-preview="tile"] .si-actions { display: none; }
-:root[data-preview="tile"] .si-panel { padding: 6px 8px; }
+:root[data-preview="tile"] .si-actions {
+  display: none;
+}
+:root[data-preview="tile"] .si-panel {
+  padding: 6px 8px;
+}
 .si-btn {
-  padding: 7px 14px;
+  padding: calc(7px * var(--spacing-scale, 1))
+    calc(14px * var(--spacing-scale, 1));
   font: inherit;
   font-size: 13px;
   font-weight: 600;

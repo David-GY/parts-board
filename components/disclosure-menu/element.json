@@ -1,0 +1,17 @@
+{
+  "id": "disclosure-menu",
+  "name": "Disclosure menu",
+  "description": "A filtering disclosure menu that unfolds below its trigger using a CSS grid-row and clip-path reveal, with staggered item entrance, full arrow-key navigation, and immediate interaction lockout on close.",
+  "variantOf": "dropdown-menu",
+  "category": "Navigation",
+  "tags": [
+    "motion",
+    "dropdown",
+    "disclosure",
+    "filter",
+    "clip"
+  ],
+  "use": "Compact view or status filter menus where options unfold inline or anchored below a trigger without scale distortion.",
+  "height": 285,
+  "author": "Google Gemini 4 Carbon"
+}

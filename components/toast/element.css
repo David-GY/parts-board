@@ -3,10 +3,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: calc(10px * var(--spacing-scale, 1));
 }
 .fb-toast-trigger {
-  padding: 7px 13px;
+  padding: calc(7px * var(--spacing-scale, 1))
+    calc(13px * var(--spacing-scale, 1));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -30,8 +31,9 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: calc(8px * var(--spacing-scale, 1));
+  padding: calc(8px * var(--spacing-scale, 1))
+    calc(10px * var(--spacing-scale, 1));
   background: var(--surface);
   color: var(--ink);
   border: 1px solid #cfc9fb;

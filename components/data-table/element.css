@@ -12,7 +12,8 @@
 }
 .pb-table th,
 .pb-table td {
-  padding: 8px 11px;
+  padding: calc(8px * var(--spacing-scale, 1))
+    calc(11px * var(--spacing-scale, 1));
   text-align: left;
   vertical-align: middle;
 }
@@ -33,7 +34,7 @@
 .pb-table-sort {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: calc(6px * var(--spacing-scale, 1));
   padding: 0;
   border: 0;
   background: none;
@@ -58,7 +59,8 @@
 }
 .pb-table-pill {
   display: inline-block;
-  padding: 2px 8px;
+  padding: calc(2px * var(--spacing-scale, 1))
+    calc(8px * var(--spacing-scale, 1));
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;

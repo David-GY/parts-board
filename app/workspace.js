@@ -2,6 +2,7 @@
   'use strict';
 
   const { entries: defaults, tokens } = window.PARTS_CATALOG;
+  const tuningTools = window.partsTuning;
   const existing = new Map(defaults.map((entry) => [entry.id, entry]));
   const categories = {
     Actions: { icon: 'pointer', color: '#7763e8' },
@@ -26,6 +27,7 @@
     view: 'board',
     zoom: 100,
     reduceMotion: false,
+    compareSlots: [],
   });
 
   function text(value, limit) {
@@ -61,10 +63,14 @@
       author: entry.author,
       editedAt: Number.isFinite(entry.editedAt) ? entry.editedAt : 0,
       ...(entry.variantOf ? { variantOf: entry.variantOf } : {}),
+      ...(entry.tuning ? { tuning: tuningTools.normalize(entry.tuning) } : {}),
     };
   }
 
   const ids = (list) => Array.isArray(list) ? [...new Set(list.filter(validId))] : [];
+  const getCompareSlots = (list) => Array.isArray(list) ? list.slice(0, 2)
+    .filter((slot) => validId(slot?.id))
+    .map((slot) => ({ id: slot.id, tuning: tuningTools.normalize(slot.tuning) })) : [];
   const zoomSteps = [70, 80, 90, 100, 110, 125, 150];
   const preferences = (value) => ({
     favorites: ids(value.favorites),
@@ -72,6 +78,7 @@
     view: value.view === 'list' ? 'list' : 'board',
     zoom: zoomSteps.includes(value.zoom) ? value.zoom : 100,
     reduceMotion: value.reduceMotion === true,
+    compareSlots: getCompareSlots(value.compareSlots),
   });
 
   function read() {
@@ -141,27 +148,40 @@
   const escape = (value) => String(value).replace(/[&<>"']/g, (character) => entities[character]);
   const protect = (source, tag) => source.replace(new RegExp('</' + tag, 'gi'), '<\\/' + tag);
 
-  function documentFor(entry, { theme = 'light', tile = false, preview = false, reportErrors = false, reduceMotion = false } = {}) {
+  const previewControls = '<script>(function(){window.addEventListener("message",function(event){' +
+    'if(event.source!==parent||event.data?.type!=="parts-preview-control")return;' +
+    'if(event.data.action==="tune"&&typeof event.data.css==="string"){document.getElementById("parts-tuning").textContent=event.data.css;}' +
+    'if(event.data.action==="play"){const root=document.documentElement;root.dataset.partsReplaying="";' +
+    'try{const trigger=document.querySelector("[data-parts-replay]");if(trigger){trigger.getBoundingClientRect();trigger.click();}}' +
+    'finally{delete root.dataset.partsReplaying;}}' +
+    '});})();</script>\n';
+
+  function documentFor(entry, { theme = 'light', tile = false, preview = false, reportErrors = false, reduceMotion = false,
+    tuning = entry.tuning, liveControls = false } = {}) {
     const tileScale = entry.height >= 180 ? 0.73 : entry.height > 125 ? 0.83 : 1;
     const head = preview ?
       '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'">\n' : '';
     const diagnostics = reportErrors ?
       '<script>window.addEventListener("error",function(event){if(event.message) parent.postMessage({type:"parts-preview-error",message:event.message},"*");});</script>\n' : '';
     const previewAttributes = tile ? ' data-preview="tile" style="--tile-scale:' + tileScale + '"' : '';
+    const appearance = tuning || liveControls
+      ? '<style id="parts-tuning">' + tuningTools.stylesheet(tuning) + '</style>\n' : '';
     return '<!doctype html>\n<html lang="en" data-theme="' + theme + '"' +
       (reduceMotion ? ' data-motion="reduced"' : '') + previewAttributes + '>\n<head>\n' +
       '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
       head + diagnostics + '<title>' + escape(entry.name) + '</title>\n<style>\n' + tokens.trim() + '\n\n' +
-      protect(entry.css, 'style') + '\n</style>\n</head>\n<body>\n<main class="specimen">\n' +
+      protect(entry.css, 'style') + '\n</style>\n' + appearance + (liveControls ? previewControls : '') +
+      '</head>\n<body>\n<main class="specimen">\n' +
       entry.html + '\n</main>' + (entry.js.trim() ? '\n<script>\n' + protect(entry.js, 'script') + '\n</script>' : '') + '\n</body>\n</html>\n';
   }
 
-  function frameFor(entry, { tile = false, theme = 'light', reportErrors = false, reduceMotion = false } = {}) {
+  function frameFor(entry, { tile = false, theme = 'light', reportErrors = false, reduceMotion = false,
+    tuning = entry.tuning, liveControls = false } = {}) {
     const frame = document.createElement('iframe');
     frame.title = entry.name + ' preview';
     frame.setAttribute('sandbox', 'allow-scripts');
     frame.referrerPolicy = 'no-referrer';
-    frame.srcdoc = documentFor(entry, { tile, theme, preview: true, reportErrors, reduceMotion });
+    frame.srcdoc = documentFor(entry, { tile, theme, preview: true, reportErrors, reduceMotion, tuning, liveControls });
     if (tile) {
       frame.loading = 'lazy';
       frame.tabIndex = -1;

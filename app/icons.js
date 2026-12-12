@@ -38,6 +38,8 @@
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.1"/>',
     variants: '<rect x="3" y="5" width="11" height="11" rx="2"/><path d="M17 8h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2"/>',
     motion: '<path d="M3 12h5l2-6 4 12 2-6h5"/>',
+    compare: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14m-6-7h3m6 0h3"/>',
+    play: '<path d="M7 4.5 19 12 7 19.5v-15Z"/>',
   };
   window.partsIcon = (name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (paths[name] || paths.grid) + '</svg>';
   window.paintPartsIcons = (scope = document) => {

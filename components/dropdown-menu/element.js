@@ -13,8 +13,12 @@ document
     list.id = uid + "-list";
     trigger.setAttribute("aria-controls", list.id);
     list.setAttribute("aria-labelledby", trigger.id);
+    const isOpen = () => root.dataset.open === "true";
+    const isReplay = () =>
+      Object.hasOwn(document.documentElement.dataset, "partsReplaying");
     function open(index) {
-      list.hidden = false;
+      root.dataset.open = "true";
+      list.inert = false;
       trigger.setAttribute("aria-expanded", "true");
       var i =
         typeof index === "number"
@@ -25,13 +29,14 @@ document
                 return it.getAttribute("aria-checked") === "true";
               }),
             );
-      items[i].focus();
+      if (!isReplay()) items[i].focus();
     }
     function close(refocus) {
-      if (list.hidden) return;
-      list.hidden = true;
+      if (!isOpen()) return;
+      root.dataset.open = "false";
       trigger.setAttribute("aria-expanded", "false");
       if (refocus) trigger.focus();
+      list.inert = true;
     }
     function choose(item) {
       items.forEach(function (it) {
@@ -41,8 +46,8 @@ document
       close(true);
     }
     trigger.addEventListener("click", function () {
-      if (list.hidden) open();
-      else close(true);
+      if (!isOpen()) open();
+      else close(!isReplay());
     });
     trigger.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") {
