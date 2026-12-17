@@ -72,3 +72,11 @@ The component variants are original implementations of those patterns.
 
 The included catalog runs offline from `index.html`. Magic Grid is bundled only into the previews and exports that use it.
 
+
+## Import Android ReelShelf ideas
+
+Open Library → Import ReelShelf JSON and choose an Android export. Library → Reel ideas shows the saved list. Open a component from that list to see its ideas under Details, then switch to Preview to try the interaction. Edit the plan or status in ReelShelf and import the updated file again.
+
+The importer expects schema `reelshelf.patterns.v1`, library `parts-board`, and a `patterns` array. It matches exact component IDs, skips invalid or unavailable components, and keeps the newest `updatedAtMs` for each idea ID. Equal timestamps keep the existing record. Files are limited to 5 MB and 2,000 rows. Source text stays plain text. Only HTTPS links without embedded credentials are clickable.
+
+Ideas stay in this browser, separate from component backups. Keep the Android export to restore ideas after moving the board or clearing storage. Importing adds or updates records and never deletes missing ideas. Nothing syncs automatically.

@@ -336,6 +336,7 @@
           '" target="_blank" rel="noopener noreferrer">View original source</a></p>') : '') +
         section('Reuse', '<p>Copy the standalone HTML or use its markup, styles, and behavior in your project.</p>');
     }
+    if (inspectorTab === 'details') window.partsReels.appendIdeas(content, entry.id);
     if (activeControl) inspectorBody.querySelector(activeControl)?.focus({ preventScroll: true });
   }
 
@@ -752,6 +753,12 @@
     byId('library-menu').open = false;
     download('parts-board-backup.json', makeBackup(state), 'application/json;charset=utf-8');
     notify('Library backup downloaded.');
+  });
+  window.partsReels.init(() => elements(state), (id) => {
+    inspectorTab = 'details';
+    showElement(id, { keepTab: true });
+  }, () => {
+    if (inspectorTab === 'details') renderInspector();
   });
   const importInput = byId('import-input');
   byId('import-library').addEventListener('click', () => {

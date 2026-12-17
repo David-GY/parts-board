@@ -23,7 +23,7 @@ const server = createServer(async (request, response) => {
 
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    const allowed = /^(?:\/|\/index\.html|\/app\/(?:board\.css|board\.js|icons\.js|catalog\.js|workspace\.js|tuning\.js|compare\.js))$/;
+    const allowed = /^(?:\/|\/index\.html|\/app\/(?:board\.css|board\.js|icons\.js|catalog\.js|workspace\.js|tuning\.js|reels\.js|compare\.js))$/;
     if (!allowed.test(pathname)) {
       response.writeHead(404).end('File not found');
       return;

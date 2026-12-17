@@ -11,6 +11,7 @@
   <script defer src="app/tuning.js"></script>
   <script defer src="app/workspace.js"></script>
   <script defer src="app/compare.js"></script>
+  <script defer src="app/reels.js"></script>
   <script defer src="app/board.js"></script>
 </head>
 <body>
@@ -30,6 +31,8 @@
       <details class="menu-popover" id="library-menu">
         <summary class="button" title="Import or export library"><span data-icon="archive" aria-hidden="true"></span><span class="hide-small">Library</span><span data-icon="chevron-down" aria-hidden="true"></span></summary>
         <div class="menu-items">
+          <button type="button" id="import-reels"><span data-icon="upload" aria-hidden="true"></span>Import ReelShelf JSON</button>
+          <button type="button" id="view-reels"><span data-icon="archive" aria-hidden="true"></span>Reel ideas</button>
           <button type="button" id="import-library"><span data-icon="upload" aria-hidden="true"></span>Import backup</button>
           <button type="button" id="export-library"><span data-icon="download" aria-hidden="true"></span>Export backup</button>
         </div>
@@ -95,6 +98,12 @@
       <div id="inspector-body"></div>
     </aside>
   </div>
+  <input id="reel-file" type="file" accept=".json,application/json" hidden>
+  <dialog id="reel-dialog" aria-labelledby="reel-title">
+    <header><h2 id="reel-title">Reel ideas</h2><form method="dialog"><button class="button">Close</button></form></header>
+    <p id="reel-message" role="status"></p>
+    <div id="reel-list"></div>
+  </dialog>
   <dialog id="save-tuned" aria-labelledby="save-tuned-title">
     <form id="save-tuned-form" class="confirmation">
       <h2 id="save-tuned-title">Save as variant</h2>
