@@ -2,4 +2,9 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
-
+/app/reel-inbox.js
+/.reelshelf/
+/UPDATE-LOCAL.md
+/Update Parts Board.cmd
+/scripts/update-ideas.mjs
+/scripts/review-ideas.html

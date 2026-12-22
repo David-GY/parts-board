@@ -5,6 +5,8 @@
     categories, zoomSteps, read, persist, elements, normalizeEntry,
     makeBackup, fromBackup, documentFor, frameFor, download, copy, escape,
   } = window.partsWorkspace;
+  const published = new Set(window.PARTS_CATALOG.entries.map(entry => entry.id));
+  const publicBoard = 'https://david-gy.github.io/parts-board/';
   const icon = window.partsIcon;
   const byId = (id) => document.getElementById(id);
   const tiles = byId('tiles');
@@ -283,7 +285,9 @@
       categoryLabel(entry) + '</div></div></div><div class="inspect-actions">' +
       inspectorButton('favorite', 'star', 'Favorite element', 'aria-pressed="' + isFavorite + '"') +
       '<details class="menu-popover"><summary class="icon-button" aria-label="Element options" title="Element options">' + icon('more') +
-      '</summary><div class="menu-items"><button type="button" data-action="download">' + icon('download') +
+      '</summary><div class="menu-items">' +
+      (published.has(entry.id) ? '<button type="button" data-action="share">' + icon('copy') + 'Copy public link</button>' : '') +
+      '<button type="button" data-action="download">'  + icon('download') +
       'Download HTML</button><button type="button" data-action="duplicate">' + icon('copy') +
       'Duplicate</button><button type="button" data-action="create-variant">' + icon('variants') +
       'Create variant</button><button type="button" data-action="move-earlier">' + icon('chevron-right') +
@@ -420,6 +424,11 @@
     if (action === 'theme') {
       previewTheme = previewTheme === 'light' ? 'dark' : 'light';
       renderInspector();
+    }
+    if (action === 'share' && published.has(entry.id)) {
+      const url = publicBoard + '#component=' + entry.id;
+      if (await copy(url)) notify('Public link copied. Local edits and notes stay private.');
+      else window.prompt('Copy the public component link', url);
     }
     if (action === 'copy') {
       notify(await copy(documentFor(entry)) ? 'Standalone HTML copied.' : 'Clipboard unavailable. Open Code to select the HTML.');
@@ -810,7 +819,14 @@
 
   byId('search-key').textContent = /Mac|iPhone|iPad/i.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
   fields.category.replaceChildren(...Object.keys(categories).map((category) => new Option(category, category)));
+  function followLink() {
+    const id = new URLSearchParams(location.hash.slice(1)).get('component');
+    if (!id || !published.has(id) || !elements(state).some(entry => entry.id === id)) return false;
+    showElement(id);
+    return true;
+  }
   window.paintPartsIcons();
-  renderBoard();
+  if (!followLink()) renderBoard();
+  window.addEventListener('hashchange', followLink);
   if (!readable) notify('The saved workspace could not be read. The original library is available.');
 })();

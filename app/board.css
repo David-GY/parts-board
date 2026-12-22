@@ -369,3 +369,7 @@ dialog::backdrop { background: #27244368; }
 .reel-card strong { display: block; margin-top: 10px; font-size: 12px; }
 .reel-card p { color: var(--secondary); white-space: pre-wrap; }
 .reel-card a { display: inline-block; margin-top: 10px; color: var(--accent-text); }
+
+#reel-filter { margin-top: 12px; }
+#reel-filter[hidden] { display: none; }
+.reel-card a { display: block; margin-top: 8px; }

@@ -1,5 +1,9 @@
 # Parts Board
 
+[Open Parts Board](https://david-gy.github.io/parts-board/) · [Example component](https://david-gy.github.io/parts-board/#component=dropdown-menu)
+
+Use the inspector options menu to copy a link to a published component. Links open the catalog version. Local edits, custom variants and imported notes stay in your browser. Use Library → Export backup to move component edits from a local copy to the hosted site. Import only trusted backups.
+
 Parts Board is a local, filterable whiteboard for 42 reusable web UI elements, including sixteen variants. Open `index.html` in a modern browser. The board and its bundled elements run offline.
 
 ## Use Parts Board in a new chat
@@ -77,6 +81,6 @@ The included catalog runs offline from `index.html`. Magic Grid is bundled only 
 
 Open Library → Import ReelShelf JSON and choose an Android export. Library → Reel ideas shows the saved list. Open a component from that list to see its ideas under Details, then switch to Preview to try the interaction. Edit the plan or status in ReelShelf and import the updated file again.
 
-The importer expects schema `reelshelf.patterns.v1`, library `parts-board`, and a `patterns` array. It matches exact component IDs, skips invalid or unavailable components, and keeps the newest `updatedAtMs` for each idea ID. Equal timestamps keep the existing record. Files are limited to 5 MB and 2,000 rows. Source text stays plain text. Only HTTPS links without embedded credentials are clickable.
+The importer expects schema `reelshelf.patterns.v1`, library `parts-board`, and a `patterns` array. It matches exact component IDs, keeps unlinked ideas for review and skips invalid records, and keeps the newest `updatedAtMs` for each idea ID. Equal timestamps keep the existing record. Files are limited to 5 MB and 2,000 rows. Source text stays plain text. Only HTTPS links without embedded credentials are clickable.
 
-Ideas stay in this browser, separate from component backups. Keep the Android export to restore ideas after moving the board or clearing storage. Importing adds or updates records and never deletes missing ideas. Nothing syncs automatically.
+Ideas stay in this browser, separate from component backups. Keep the Android export to restore ideas after moving the board or clearing storage. Importing adds or updates records and never deletes missing ideas. Manual imports and the GitHub inbox are separate. A newer record with the same idea ID takes precedence.
