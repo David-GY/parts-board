@@ -1,0 +1,24 @@
+{
+  "id": "ticket-counter",
+  "name": "Rolling quantity",
+  "category": "Inputs",
+  "variantOf": "text-input",
+  "tags": [
+    "stage-motion",
+    "motion",
+    "designbookmark",
+    "odometer",
+    "number",
+    "ticket"
+  ],
+  "description": "Roll the digit wheel with the buttons or arrow keys.",
+  "use": "Choose up to eight seats per order.",
+  "height": 190,
+  "author": "OpenAI Codex",
+  "tuning": {
+    "accent": "#b6f37a",
+    "surface": "#1b1c1e",
+    "speed": 100,
+    "spacing": 100
+  }
+}

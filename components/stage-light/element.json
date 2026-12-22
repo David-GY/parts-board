@@ -1,0 +1,24 @@
+{
+  "id": "stage-light",
+  "name": "Stage light",
+  "category": "Display",
+  "variantOf": "card",
+  "tags": [
+    "stage-motion",
+    "motion",
+    "brand-book",
+    "spotlight",
+    "reveal",
+    "typography"
+  ],
+  "description": "Raise the lights to unveil a title one letter at a time.",
+  "use": "Introduce a chapter or speaker with a replayable title sequence.",
+  "height": 248,
+  "author": "OpenAI Codex",
+  "tuning": {
+    "accent": "#e8173f",
+    "surface": "#111113",
+    "speed": 100,
+    "spacing": 100
+  }
+}

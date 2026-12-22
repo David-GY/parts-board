@@ -1,0 +1,43 @@
+.stage-light {
+  --unit: var(--spacing-scale, 1);
+  --sweep: calc(var(--motion-glide) * 1.65);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  padding: calc(16px * var(--unit));
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+.stage-light button {
+  color: inherit;
+  background: var(--wash);
+  border: 0;
+  border-radius: 50px;
+  padding: calc(8px * var(--unit)) 13px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: transform var(--motion-short), background-color var(--motion-medium);
+}
+.stage-light button:active:not(:disabled) { transform: scale(.95); }
+.stage-light button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.stage-light .primary { background: var(--accent); color: var(--on-accent); }
+.stage-light small { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+:root[data-preview="tile"] .stage-light { padding: 12px; }
+.stage-light { text-align:center; isolation:isolate; }
+.stage-light .beam {
+  position:absolute; inset:-5% -15% 0; z-index:-1; opacity:.65; transform-origin:top;
+  background:conic-gradient(from 150deg at 50% 0, transparent, #ffe8bd52 30deg,transparent 60deg);
+  filter:blur(7px); transition:opacity var(--sweep);
+}
+.stage-light h2 { font-size:clamp(22px,9.5vw,36px); letter-spacing:-.065em; margin:24px 0; }
+.stage-light h2 span {
+  display:inline-block; opacity:.75; transform:translateY(3px);
+  transition:opacity var(--motion-glide),transform var(--motion-glide) var(--ease-enter);
+}
+.stage-light.lit h2 span { opacity:1; transform:none; transition-delay:calc(var(--i) * var(--motion-quick) * .34); }
+.stage-light.lit .beam { opacity:1; animation:sweep calc(var(--sweep) * 1.4) var(--ease-glide); }
+@keyframes sweep { from {transform:rotate(46deg)} 72% {transform:rotate(-20deg)} }
+.stage-light .primary { box-shadow:0 6px 24px color-mix(in srgb,var(--accent) 32%,transparent); }
+:root[data-preview=tile] .stage-light h2 { margin:8px 0; }
+:root[data-preview=tile] .stage-light button { padding:4px 10px; }

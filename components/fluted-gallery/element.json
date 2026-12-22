@@ -1,0 +1,23 @@
+{
+  "id": "fluted-gallery",
+  "name": "Fluted gallery",
+  "category": "Display",
+  "variantOf": "card",
+  "tags": [
+    "stage-motion",
+    "motion",
+    "designbookmark",
+    "carousel",
+    "landscape"
+  ],
+  "description": "Switch scenes to unfold a landscape through glass ribs.",
+  "use": "Use for project covers, destinations or a compact portfolio.",
+  "height": 252,
+  "author": "OpenAI Codex",
+  "tuning": {
+    "accent": "#baef9e",
+    "surface": "#111113",
+    "speed": 100,
+    "spacing": 100
+  }
+}

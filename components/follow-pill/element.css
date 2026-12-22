@@ -1,0 +1,36 @@
+.follow-pill {
+  --unit: var(--spacing-scale, 1);
+  --sweep: calc(var(--motion-glide) * 1.65);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  padding: calc(16px * var(--unit));
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+.follow-pill button {
+  color: inherit;
+  background: var(--wash);
+  border: 0;
+  border-radius: 50px;
+  padding: calc(8px * var(--unit)) 13px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: transform var(--motion-short), background-color var(--motion-medium);
+}
+.follow-pill button:active:not(:disabled) { transform: scale(.95); }
+.follow-pill button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.follow-pill .primary { background: var(--accent); color: var(--on-accent); }
+.follow-pill small { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+:root[data-preview="tile"] .follow-pill { padding: 12px; }
+.follow-pill { display:flex; align-items:center; gap:9px; }
+.follow-pill .portrait { width:38px; height:38px; border-radius:50%; background:linear-gradient(140deg,#fb996d,#ac2672 60%,#291050); display:grid; place-items:center; font-weight:800; color:white; }
+.follow-pill small { display:block; font-weight:400; }
+.follow-pill button { display:grid; margin-left:auto; overflow:hidden; padding-inline:9px; }
+.follow-pill span { grid-area:1/1; transition:transform var(--motion-glide) var(--ease-glide),opacity var(--motion-medium); }
+.follow-pill span + span { transform:translateY(180%); opacity:0; }
+.follow-pill button[aria-pressed=true] { background:var(--wash); color:var(--ink); }
+.follow-pill [aria-pressed=true] span:first-child { transform:translateY(-180%); opacity:0; }
+.follow-pill [aria-pressed=true] span:last-child { transform:none; opacity:1; }
+@media(max-width:245px) { .follow-pill .portrait { display:none; } }

@@ -4,7 +4,7 @@
 
 Use the inspector options menu to copy a link to a published component. Links open the catalog version. Local edits, custom variants and imported notes stay in your browser. Use Library → Export backup to move component edits from a local copy to the hosted site. Import only trusted backups.
 
-Parts Board is a local, filterable whiteboard for 42 reusable web UI elements, including sixteen variants. Open `index.html` in a modern browser. The board and its bundled elements run offline.
+Parts Board is a local, filterable whiteboard for 48 reusable web UI elements, including twenty-two variants. Open `index.html` in a modern browser. The board and its bundled elements run offline.
 
 ## Use Parts Board in a new chat
 
@@ -84,3 +84,9 @@ Open Library → Import ReelShelf JSON and choose an Android export. Library →
 The importer expects schema `reelshelf.patterns.v1`, library `parts-board`, and a `patterns` array. It matches exact component IDs, keeps unlinked ideas for review and skips invalid records, and keeps the newest `updatedAtMs` for each idea ID. Equal timestamps keep the existing record. Files are limited to 5 MB and 2,000 rows. Source text stays plain text. Only HTTPS links without embedded credentials are clickable.
 
 Ideas stay in this browser, separate from component backups. Keep the Android export to restore ideas after moving the board or clearing storage. Importing adds or updates records and never deletes missing ideas. Manual imports and the GitHub inbox are separate. A newer record with the same idea ID takes precedence.
+
+## Stage & Motion
+
+[Open the collection](https://david-gy.github.io/parts-board/#stage-motion) or select Stage & Motion in the sidebar. Choose Compare to tune the colors, spacing and speed of each example.
+
+[DesignBookmark Motion](https://designbookmark.com/motion) inspired Fluted gallery, Rolling quantity and Follow pill. The [Core Workspace brand book](https://koala3353.github.io/tedx-core-workspace/brand-book/#/) inspired Stage light, Stage agenda and Flip ticket. The examples use original code, graphics and sample event details. Opus 5.5, Gemini Neon and Gemini Carbon contributed interaction ideas for the light sweep, counter and gallery respectively.

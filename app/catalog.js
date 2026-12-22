@@ -3,6 +3,165 @@ window.PARTS_CATALOG = {
   "tokens": ":root {\n  color-scheme: light;\n  --ink: #202238;\n  --muted: #616680;\n  --line: #dcdfe9;\n  --surface: #fff;\n  --wash: #f2f2fc;\n  --accent: #5546e8;\n  --accent-hover: #4738d6;\n  --accent-soft: #eeebff;\n  --on-accent: #fff;\n  --on-ink: #fff;\n  --radius: 8px;\n  --danger: #a32c3a;\n  --success: #176344;\n  --success-soft: #e7f6ef;\n  --success-line: #bfe6d4;\n  --spacing-scale: 1;\n  --pb-motion-rate: 1;\n  --motion-quick: calc(100ms * var(--pb-motion-rate));\n  --motion-short: calc(180ms * var(--pb-motion-rate));\n  --motion-medium: calc(260ms * var(--pb-motion-rate));\n  --motion-glide: calc(var(--motion-medium) * 1.25);\n  --ease-glide: cubic-bezier(.25, .1, .2, 1);\n  --ease-enter: cubic-bezier(.16, 1, .3, 1);\n  --ease-standard: cubic-bezier(.2, .7, .25, 1);\n  font: 14px/1.4 \"Segoe UI\", system-ui, sans-serif;\n  color: var(--ink);\n}\n\n:root[data-theme=\"dark\"] {\n  color-scheme: dark;\n  --ink: #f1efff;\n  --muted: #babbd2;\n  --line: #50536b;\n  --surface: #292c44;\n  --wash: #333653;\n  --accent: #ae9fff;\n  --accent-hover: #c1b5ff;\n  --accent-soft: #42386b;\n  --on-accent: #202238;\n  --on-ink: #202238;\n  --danger: #ffb6c3;\n  --success: #8fe1b3;\n  --success-soft: #234336;\n  --success-line: #477b62;\n}\n\n:root[data-motion=\"reduced\"],\n:root[data-preview=\"tile\"] {\n  --motion-quick: 0ms;\n  --motion-short: 0ms;\n  --motion-medium: 0ms;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --motion-quick: 0ms;\n    --motion-short: 0ms;\n    --motion-medium: 0ms;\n  }\n}\n\n@keyframes pb-slide-in {\n  from { opacity: .2; transform: translateX(var(--slide-from, 0)); }\n}\n\n@keyframes pb-enter {\n  from { opacity: 0; transform: translateY(4px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; min-width: 0; color: var(--ink); }\n[hidden] { display: none !important; }\nbutton, input, select, textarea { font: inherit; }\nbutton:not(:disabled), summary { cursor: pointer; }\n:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }\n.specimen { min-height: 100svh; display: grid; place-items: center; padding: 14px; }\n.sample { inline-size: min(100%, 320px); min-width: 0; }\n:root[data-preview=\"tile\"] { font-size: 13px; }\n:root[data-preview=\"tile\"] .specimen { padding: 7px; }\n:root[data-preview=\"tile\"] .sample { max-inline-size: 100%; }\n:root[data-preview=\"tile\"] .specimen { zoom: var(--tile-scale, 1); }\n:root[data-preview=\"tile\"] .specimen { min-height: calc(100svh / var(--tile-scale, 1)); }\n",
   "entries": [
     {
+      "id": "fluted-gallery",
+      "name": "Fluted gallery",
+      "category": "Display",
+      "variantOf": "card",
+      "tags": [
+        "stage-motion",
+        "motion",
+        "designbookmark",
+        "carousel",
+        "landscape"
+      ],
+      "description": "Switch scenes to unfold a landscape through glass ribs.",
+      "use": "Use for project covers, destinations or a compact portfolio.",
+      "height": 252,
+      "author": "OpenAI Codex",
+      "tuning": {
+        "accent": "#baef9e",
+        "surface": "#111113",
+        "speed": 100,
+        "spacing": 100
+      },
+      "html": "<div class=\"sample fluted-gallery\">\n  <div class=\"panes\" aria-label=\"Landscape gallery\" role=\"group\">\n    <button aria-label=\"Alpine\" aria-pressed=\"true\"></button>\n    <button aria-label=\"Dunes\" aria-pressed=\"false\" data-parts-replay></button>\n    <button aria-label=\"Fjord\" aria-pressed=\"false\"></button>\n  </div>\n  <footer><strong aria-live=\"polite\">01 / Alpine</strong><button aria-label=\"Previous scene\">←</button><button aria-label=\"Next scene\" class=\"primary\">→</button></footer>\n</div>",
+      "css": ".fluted-gallery {\n  --unit: var(--spacing-scale, 1);\n  --sweep: calc(var(--motion-glide) * 1.65);\n  background: var(--surface);\n  color: var(--ink);\n  border-radius: 20px;\n  overflow: hidden;\n  position: relative;\n  padding: calc(16px * var(--unit));\n  font: 14px/1.4 \"Segoe UI\", system-ui, sans-serif;\n}\n.fluted-gallery button {\n  color: inherit;\n  background: var(--wash);\n  border: 0;\n  border-radius: 50px;\n  padding: calc(8px * var(--unit)) 13px;\n  font-size: 13px;\n  font-weight: 650;\n  transition: transform var(--motion-short), background-color var(--motion-medium);\n}\n.fluted-gallery button:active:not(:disabled) { transform: scale(.95); }\n.fluted-gallery button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }\n.fluted-gallery .primary { background: var(--accent); color: var(--on-accent); }\n.fluted-gallery small { font-size: 11px; color: var(--muted); letter-spacing: .04em; }\n:root[data-preview=\"tile\"] .fluted-gallery { padding: 12px; }\n.fluted-gallery .panes { display:flex; gap:5px; height:127px; }\n.fluted-gallery .panes button {\n  --sky:#74bdff; --land:#407753; --front:#15392d;\n  position:relative; overflow:hidden; flex:1; padding:0; border-radius:13px;\n  background:radial-gradient(circle at 58% 34%, #ffffe1 0 12px, #fff4 13px, transparent 38px),\n    linear-gradient(var(--sky),#ffe9bb 76%);\n  transition:flex-grow var(--sweep) var(--ease-glide);\n}\n.fluted-gallery .panes button:nth-child(2) { --sky:#ff9066; --land:#cf5026; --front:#6d2330; }\n.fluted-gallery .panes button:nth-child(3) { --sky:#9390f0; --land:#466eae; --front:#182645; }\n.fluted-gallery .panes button::before,.fluted-gallery .panes button::after {\n  content:\"\"; position:absolute; inset:0;\n}\n.fluted-gallery .panes button::before {\n  background:repeating-radial-gradient(ellipse at 50% 120%, #fff1 0 1px, transparent 1px 4px),radial-gradient(ellipse 70% 65% at 105% 108%,var(--front) 99%,transparent),\n    radial-gradient(ellipse 95% 63% at 0% 111%,var(--land) 99%,transparent),\n    linear-gradient(150deg,transparent 56%,color-mix(in srgb,var(--land),white 25%) 56.5%);\n  transform:scale(1.3); transition: transform var(--sweep) var(--ease-standard);\n}\n.fluted-gallery .panes button::after {\n  background:repeating-linear-gradient(90deg,#fff6,transparent 5px,#0003 9px);\n  backdrop-filter:blur(3px); transition: opacity var(--sweep);\n}\n.fluted-gallery .panes button[aria-pressed=true] { flex:5; }\n.fluted-gallery [aria-pressed=true]::before { transform:none; }\n.fluted-gallery [aria-pressed=true]::after { opacity:0; }\n.fluted-gallery footer { display:flex; gap:6px; align-items:center; margin-top:calc(10px * var(--unit)); }\n.fluted-gallery strong { margin-right:auto; }\n:root[data-preview=tile] .fluted-gallery footer { display:none; }\n:root[data-preview=tile] .fluted-gallery .panes { height:95px; }",
+      "js": "document.querySelectorAll(\".fluted-gallery\").forEach(root => {\n  if (root.dataset.ready) return;\n  root.dataset.ready = \"true\";\n  const find = selector => root.querySelector(selector);\n  const panes = [...root.querySelectorAll('.panes button')];\n  let index = 0;\n  function select(i) {\n    index = (i + panes.length) % panes.length;\n    panes.forEach((pane, j) => pane.setAttribute('aria-pressed', String(j === index)));\n    find('strong').textContent = '0' + (index + 1) + ' / ' + panes[index].getAttribute('aria-label');\n  }\n  panes.forEach((pane, i) => pane.onclick = () => select(i));\n  find('footer button').onclick = () => select(index - 1);\n  find('.primary').onclick = () => select(index + 1);\n  root.onkeydown = event => {\n    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;\n    event.preventDefault();\n    select(index + (event.key === 'ArrowRight' ? 1 : -1));\n    panes[index].focus();\n  };\n});"
+    },
+    {
+      "id": "stage-light",
+      "name": "Stage light",
+      "category": "Display",
+      "variantOf": "card",
+      "tags": [
+        "stage-motion",
+        "motion",
+        "brand-book",
+        "spotlight",
+        "reveal",
+        "typography"
+      ],
+      "description": "Raise the lights to unveil a title one letter at a time.",
+      "use": "Introduce a chapter or speaker with a replayable title sequence.",
+      "height": 248,
+      "author": "OpenAI Codex",
+      "tuning": {
+        "accent": "#e8173f",
+        "surface": "#111113",
+        "speed": 100,
+        "spacing": 100
+      },
+      "html": "<div class=\"sample stage-light\">\n  <div class=\"beam\"></div>\n  <small>ACT 01　/　LIVE</small>\n  <h2>Opening Night</h2>\n  <button class=\"primary\" data-parts-replay>Raise lights</button>\n</div>",
+      "css": ".stage-light {\n  --unit: var(--spacing-scale, 1);\n  --sweep: calc(var(--motion-glide) * 1.65);\n  background: var(--surface);\n  color: var(--ink);\n  border-radius: 20px;\n  overflow: hidden;\n  position: relative;\n  padding: calc(16px * var(--unit));\n  font: 14px/1.4 \"Segoe UI\", system-ui, sans-serif;\n}\n.stage-light button {\n  color: inherit;\n  background: var(--wash);\n  border: 0;\n  border-radius: 50px;\n  padding: calc(8px * var(--unit)) 13px;\n  font-size: 13px;\n  font-weight: 650;\n  transition: transform var(--motion-short), background-color var(--motion-medium);\n}\n.stage-light button:active:not(:disabled) { transform: scale(.95); }\n.stage-light button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }\n.stage-light .primary { background: var(--accent); color: var(--on-accent); }\n.stage-light small { font-size: 11px; color: var(--muted); letter-spacing: .04em; }\n:root[data-preview=\"tile\"] .stage-light { padding: 12px; }\n.stage-light { text-align:center; isolation:isolate; }\n.stage-light .beam {\n  position:absolute; inset:-5% -15% 0; z-index:-1; opacity:.65; transform-origin:top;\n  background:conic-gradient(from 150deg at 50% 0, transparent, #ffe8bd52 30deg,transparent 60deg);\n  filter:blur(7px); transition:opacity var(--sweep);\n}\n.stage-light h2 { font-size:clamp(22px,9.5vw,36px); letter-spacing:-.065em; margin:24px 0; }\n.stage-light h2 span {\n  display:inline-block; opacity:.75; transform:translateY(3px);\n  transition:opacity var(--motion-glide),transform var(--motion-glide) var(--ease-enter);\n}\n.stage-light.lit h2 span { opacity:1; transform:none; transition-delay:calc(var(--i) * var(--motion-quick) * .34); }\n.stage-light.lit .beam { opacity:1; animation:sweep calc(var(--sweep) * 1.4) var(--ease-glide); }\n@keyframes sweep { from {transform:rotate(46deg)} 72% {transform:rotate(-20deg)} }\n.stage-light .primary { box-shadow:0 6px 24px color-mix(in srgb,var(--accent) 32%,transparent); }\n:root[data-preview=tile] .stage-light h2 { margin:8px 0; }\n:root[data-preview=tile] .stage-light button { padding:4px 10px; }",
+      "js": "document.querySelectorAll(\".stage-light\").forEach(root => {\n  if (root.dataset.ready) return;\n  root.dataset.ready = \"true\";\n  const find = selector => root.querySelector(selector);\n  const title = find('h2');\n  title.setAttribute('aria-label', title.textContent);\n  title.replaceChildren(...Array.from(title.textContent, (letter, i) => {\n    const span = document.createElement('span');\n    span.setAttribute('aria-hidden','true');\n    span.textContent = letter === ' ' ? '\\u00a0' : letter;\n    span.style.setProperty('--i', i);\n    return span;\n  }));\n  find('button').onclick = () => {\n    find('button').textContent = root.classList.toggle('lit') ? 'Dim lights' : 'Raise lights';\n  };\n});"
+    },
+    {
+      "id": "ticket-counter",
+      "name": "Rolling quantity",
+      "category": "Inputs",
+      "variantOf": "text-input",
+      "tags": [
+        "stage-motion",
+        "motion",
+        "designbookmark",
+        "odometer",
+        "number",
+        "ticket"
+      ],
+      "description": "Roll the digit wheel with the buttons or arrow keys.",
+      "use": "Choose up to eight seats per order.",
+      "height": 190,
+      "author": "OpenAI Codex",
+      "tuning": {
+        "accent": "#b6f37a",
+        "surface": "#1b1c1e",
+        "speed": 100,
+        "spacing": 100
+      },
+      "html": "<div class=\"sample ticket-counter\">\n  <header>Tickets <small>Max 8</small></header>\n  <div class=\"stepper\">\n    <button aria-label=\"Remove ticket\">−</button>\n    <div class=\"wheel\" aria-hidden=\"true\"><div></div></div>\n    <output></output>\n    <button class=\"primary\" data-parts-replay aria-label=\"Add ticket\">+</button>\n  </div>\n</div>",
+      "css": ".ticket-counter {\n  --unit: var(--spacing-scale, 1);\n  --sweep: calc(var(--motion-glide) * 1.65);\n  background: var(--surface);\n  color: var(--ink);\n  border-radius: 20px;\n  overflow: hidden;\n  position: relative;\n  padding: calc(16px * var(--unit));\n  font: 14px/1.4 \"Segoe UI\", system-ui, sans-serif;\n}\n.ticket-counter button {\n  color: inherit;\n  background: var(--wash);\n  border: 0;\n  border-radius: 50px;\n  padding: calc(8px * var(--unit)) 13px;\n  font-size: 13px;\n  font-weight: 650;\n  transition: transform var(--motion-short), background-color var(--motion-medium);\n}\n.ticket-counter button:active:not(:disabled) { transform: scale(.95); }\n.ticket-counter button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }\n.ticket-counter .primary { background: var(--accent); color: var(--on-accent); }\n.ticket-counter small { font-size: 11px; color: var(--muted); letter-spacing: .04em; }\n:root[data-preview=\"tile\"] .ticket-counter { padding: 12px; }\n.ticket-counter header,.ticket-counter .stepper { display:flex; justify-content:space-between; align-items:center; font-weight:650; }\n.ticket-counter .stepper { margin-top:calc(12px * var(--unit)); }\n.ticket-counter button { font-size:24px; padding:0; width:42px; height:42px; }\n.ticket-counter button:disabled { opacity:.4; }\n.ticket-counter .wheel { font-size:44px; height:1.2em; line-height:1.2; text-align:center; overflow:hidden; font-variant-numeric:tabular-nums; }\n.ticket-counter .wheel div { transition:transform var(--motion-glide) cubic-bezier(.22,1.2,.36,1); }\n.ticket-counter output { position:absolute; clip-path:inset(50%); }\n:root[data-preview=tile] .ticket-counter .stepper { margin-top:4px; }",
+      "js": "document.querySelectorAll(\".ticket-counter\").forEach(root => {\n  if (root.dataset.ready) return;\n  root.dataset.ready = \"true\";\n  const find = selector => root.querySelector(selector);\n  const [minus, plus] = root.querySelectorAll('button');\n  const drum = find('.wheel div');\n  drum.style.whiteSpace = 'pre';\n  drum.textContent = '0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8';\n  let count = 2;\n  function update(step) {\n    count = Math.min(8, Math.max(0, count + step));\n    drum.style.transform = 'translateY(' + (-count * 1.2) + 'em)';\n    find('output').textContent = count + (count === 1 ? ' ticket' : ' tickets');\n    minus.disabled = count === 0;\n    plus.disabled = count === 8;\n  }\n  minus.onclick = () => update(-1);\n  plus.onclick = () => update(1);\n  root.onkeydown = e => {\n    if (!['ArrowUp','ArrowDown'].includes(e.key)) return;\n    e.preventDefault();\n    update(e.key === 'ArrowUp' ? 1 : -1);\n    if (e.target.disabled) (plus.disabled ? minus : plus).focus();\n  };\n  update(0);\n});"
+    },
+    {
+      "id": "stage-agenda",
+      "name": "Stage agenda",
+      "category": "Display",
+      "variantOf": "accordion",
+      "tags": [
+        "stage-motion",
+        "motion",
+        "brand-book",
+        "schedule",
+        "disclosure"
+      ],
+      "description": "Expand a session to see its room and speaker.",
+      "use": "Present a compact, single-track event schedule.",
+      "height": 290,
+      "author": "OpenAI Codex",
+      "tuning": {
+        "accent": "#e8173f",
+        "surface": "#111113",
+        "speed": 100,
+        "spacing": 100
+      },
+      "html": "<div class=\"sample stage-agenda\">\n  <header>Run of show</header>\n  <button aria-expanded=\"false\" data-parts-replay><time>09:00</time>First light</button>\n  <div inert><p>Maya Chen · Main hall</p></div>\n  <button aria-expanded=\"false\"><time>10:30</time>Open studio</button>\n  <div inert><p>Leo Park · Studio B</p></div>\n  <button aria-expanded=\"false\"><time>13:00</time>After hours</button>\n  <div inert><p>Ana Cruz · The courtyard</p></div>\n</div>",
+      "css": ".stage-agenda {\n  --unit: var(--spacing-scale, 1);\n  --sweep: calc(var(--motion-glide) * 1.65);\n  background: var(--surface);\n  color: var(--ink);\n  border-radius: 20px;\n  overflow: hidden;\n  position: relative;\n  padding: calc(16px * var(--unit));\n  font: 14px/1.4 \"Segoe UI\", system-ui, sans-serif;\n}\n.stage-agenda button {\n  color: inherit;\n  background: var(--wash);\n  border: 0;\n  border-radius: 50px;\n  padding: calc(8px * var(--unit)) 13px;\n  font-size: 13px;\n  font-weight: 650;\n  transition: transform var(--motion-short), background-color var(--motion-medium);\n}\n.stage-agenda button:active:not(:disabled) { transform: scale(.95); }\n.stage-agenda button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }\n.stage-agenda .primary { background: var(--accent); color: var(--on-accent); }\n.stage-agenda small { font-size: 11px; color: var(--muted); letter-spacing: .04em; }\n:root[data-preview=\"tile\"] .stage-agenda { padding: 12px; }\n.stage-agenda header { font-weight:750; font-size:19px; letter-spacing:-.04em; margin-bottom:6px; }\n.stage-agenda button { background:none; border-radius:0; display:flex; align-items:center; width:100%; padding-inline:0; border-top:1px solid var(--line); }\n.stage-agenda button::after { content:\"+\"; margin-left:auto; font-size:17px; transition:transform var(--motion-glide); }\n.stage-agenda time { font-weight:400; color:var(--muted); width:55px; text-align:left; }\n.stage-agenda button[aria-expanded=true]::after { transform:rotate(135deg); }\n.stage-agenda button[aria-expanded=true] time { color:color-mix(in srgb,var(--accent),var(--ink) 40%); }\n.stage-agenda > div { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows var(--motion-glide) var(--ease-glide),opacity var(--motion-medium); }\n.stage-agenda p { overflow:hidden; margin:0 0 0 55px; font-size:12px; line-height:2; color:var(--muted); }\n.stage-agenda button[aria-expanded=true] + div { grid-template-rows:1fr; opacity:1; }\n:root[data-preview=tile] .stage-agenda button { padding-block:1px; }\n:root[data-preview=tile] .stage-agenda header { font-size:15px; }",
+      "js": "document.querySelectorAll(\".stage-agenda\").forEach(root => {\n  if (root.dataset.ready) return;\n  root.dataset.ready = \"true\";\n  const find = selector => root.querySelector(selector);\n  const buttons = root.querySelectorAll('button');\n  buttons.forEach(btn => btn.onclick = () => {\n    const expand = btn.getAttribute('aria-expanded') !== 'true';\n    buttons.forEach(other => {\n      const on = other === btn && expand;\n      other.setAttribute('aria-expanded', String(on));\n      other.nextElementSibling.inert = !on;\n    });\n  });\n});"
+    },
+    {
+      "id": "follow-pill",
+      "name": "Follow pill",
+      "category": "Actions",
+      "variantOf": "button",
+      "tags": [
+        "stage-motion",
+        "motion",
+        "designbookmark",
+        "social",
+        "toggle"
+      ],
+      "description": "Toggle a profile follow state with a sliding checkmark.",
+      "use": "Use for a follow or subscription preference. Connect the local state to your own account service.",
+      "height": 160,
+      "author": "OpenAI Codex",
+      "tuning": {
+        "accent": "#ffba78",
+        "surface": "#202022",
+        "speed": 100,
+        "spacing": 100
+      },
+      "html": "<div class=\"sample follow-pill\">\n  <div class=\"portrait\" aria-hidden=\"true\">M</div>\n  <strong>Mira<small>@mira</small></strong>\n  <button class=\"primary\" aria-pressed=\"false\" aria-label=\"Follow Mira\" data-parts-replay>\n    <span aria-hidden=\"true\">＋ Follow</span><span aria-hidden=\"true\">✓ Following</span>\n  </button>\n</div>",
+      "css": ".follow-pill {\n  --unit: var(--spacing-scale, 1);\n  --sweep: calc(var(--motion-glide) * 1.65);\n  background: var(--surface);\n  color: var(--ink);\n  border-radius: 20px;\n  overflow: hidden;\n  position: relative;\n  padding: calc(16px * var(--unit));\n  font: 14px/1.4 \"Segoe UI\", system-ui, sans-serif;\n}\n.follow-pill button {\n  color: inherit;\n  background: var(--wash);\n  border: 0;\n  border-radius: 50px;\n  padding: calc(8px * var(--unit)) 13px;\n  font-size: 13px;\n  font-weight: 650;\n  transition: transform var(--motion-short), background-color var(--motion-medium);\n}\n.follow-pill button:active:not(:disabled) { transform: scale(.95); }\n.follow-pill button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }\n.follow-pill .primary { background: var(--accent); color: var(--on-accent); }\n.follow-pill small { font-size: 11px; color: var(--muted); letter-spacing: .04em; }\n:root[data-preview=\"tile\"] .follow-pill { padding: 12px; }\n.follow-pill { display:flex; align-items:center; gap:9px; }\n.follow-pill .portrait { width:38px; height:38px; border-radius:50%; background:linear-gradient(140deg,#fb996d,#ac2672 60%,#291050); display:grid; place-items:center; font-weight:800; color:white; }\n.follow-pill small { display:block; font-weight:400; }\n.follow-pill button { display:grid; margin-left:auto; overflow:hidden; padding-inline:9px; }\n.follow-pill span { grid-area:1/1; transition:transform var(--motion-glide) var(--ease-glide),opacity var(--motion-medium); }\n.follow-pill span + span { transform:translateY(180%); opacity:0; }\n.follow-pill button[aria-pressed=true] { background:var(--wash); color:var(--ink); }\n.follow-pill [aria-pressed=true] span:first-child { transform:translateY(-180%); opacity:0; }\n.follow-pill [aria-pressed=true] span:last-child { transform:none; opacity:1; }\n@media(max-width:245px) { .follow-pill .portrait { display:none; } }",
+      "js": "document.querySelectorAll(\".follow-pill\").forEach(root => {\n  if (root.dataset.ready) return;\n  root.dataset.ready = \"true\";\n  const find = selector => root.querySelector(selector);\n  const button = find('button');\n  button.onclick = () => button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));\n});"
+    },
+    {
+      "id": "stage-ticket",
+      "name": "Flip ticket",
+      "category": "Display",
+      "variantOf": "card",
+      "tags": [
+        "stage-motion",
+        "motion",
+        "brand-book",
+        "pass",
+        "ticket",
+        "rotate"
+      ],
+      "description": "Turn over the pass for the seat assignment and entry details.",
+      "use": "Reveal secondary details on a booking confirmation or event pass.",
+      "height": 246,
+      "author": "OpenAI Codex",
+      "tuning": {
+        "accent": "#e8173f",
+        "surface": "#111113",
+        "speed": 100,
+        "spacing": 100
+      },
+      "html": "<div class=\"sample stage-ticket\">\n  <button data-parts-replay aria-pressed=\"false\" aria-label=\"Show seat details\">\n    <span class=\"face\"><small>ADMIT ONE　/　01</small><b>Night Shift</b><em>Sat 12 Jun　·　19:30</em><i>View seat ↗</i></span>\n    <span class=\"face back\"><small>MAIN HALL　/　DOOR B</small><b>Row F · 12</b><em>Doors open at 19:00</em><i>↶ Front</i></span>\n  </button>\n</div>",
+      "css": ".stage-ticket {\n  --unit: var(--spacing-scale, 1);\n  --sweep: calc(var(--motion-glide) * 1.65);\n  background: var(--surface);\n  color: var(--ink);\n  border-radius: 20px;\n  overflow: hidden;\n  position: relative;\n  padding: calc(16px * var(--unit));\n  font: 14px/1.4 \"Segoe UI\", system-ui, sans-serif;\n}\n.stage-ticket button {\n  color: inherit;\n  background: var(--wash);\n  border: 0;\n  border-radius: 50px;\n  padding: calc(8px * var(--unit)) 13px;\n  font-size: 13px;\n  font-weight: 650;\n  transition: transform var(--motion-short), background-color var(--motion-medium);\n}\n.stage-ticket button:active:not(:disabled) { transform: scale(.95); }\n.stage-ticket button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }\n.stage-ticket .primary { background: var(--accent); color: var(--on-accent); }\n.stage-ticket small { font-size: 11px; color: var(--muted); letter-spacing: .04em; }\n:root[data-preview=\"tile\"] .stage-ticket { padding: 12px; }\n.stage-ticket { perspective:900px; }\n.stage-ticket button { display:grid; width:100%; background:none; transform-style:preserve-3d; transition:transform var(--sweep) var(--ease-glide); text-align:left; padding:0; border-radius:12px; }\n.stage-ticket button[aria-pressed=true], .stage-ticket button[aria-pressed=true]:active:not(:disabled) { transform:rotateY(180deg); }\n.stage-ticket button:focus-visible { outline-offset:3px; }\n.stage-ticket .face { grid-area:1/1; backface-visibility:hidden; border-radius:12px; padding:14px; background:var(--accent); color:var(--on-accent); display:grid; mask:radial-gradient(circle at left calc(100% - 41px),transparent 6px,black 6.5px) left/51% 100% no-repeat,radial-gradient(circle at right calc(100% - 41px),transparent 6px,black 6.5px) right/51% 100% no-repeat; }\n.stage-ticket .back { transform:rotateY(180deg); background:var(--ink); color:var(--surface); }\n.stage-ticket small { color:inherit; font-size:10px; letter-spacing:.1em; }\n.stage-ticket b { font-size:clamp(22px,10vw,34px); letter-spacing:-.055em; }\n.stage-ticket em,.stage-ticket i { font-size:12px; font-style:normal; }\n.stage-ticket i { border-top:1px dashed; margin-top:12px; padding-top:9px; }\n:root[data-preview=tile] .stage-ticket .face { padding:9px; }\n:root[data-preview=tile] .stage-ticket i { display:none; }",
+      "js": "document.querySelectorAll(\".stage-ticket\").forEach(root => {\n  if (root.dataset.ready) return;\n  root.dataset.ready = \"true\";\n  const find = selector => root.querySelector(selector);\n  const button = find('button');\n  button.onclick = () => {\n    const back = button.getAttribute('aria-pressed') !== 'true';\n    button.setAttribute('aria-pressed', String(back));\n    update(back);\n  };\n  function update(back) {\n    const face = find(back ? '.back' : '.face');\n    button.setAttribute('aria-label', [...face.children].map(node => node.textContent).join(', '));\n  }\n  update(false);\n});"
+    },
+    {
       "id": "button",
       "name": "Button",
       "category": "Actions",

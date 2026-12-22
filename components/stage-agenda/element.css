@@ -1,0 +1,37 @@
+.stage-agenda {
+  --unit: var(--spacing-scale, 1);
+  --sweep: calc(var(--motion-glide) * 1.65);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  padding: calc(16px * var(--unit));
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+.stage-agenda button {
+  color: inherit;
+  background: var(--wash);
+  border: 0;
+  border-radius: 50px;
+  padding: calc(8px * var(--unit)) 13px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: transform var(--motion-short), background-color var(--motion-medium);
+}
+.stage-agenda button:active:not(:disabled) { transform: scale(.95); }
+.stage-agenda button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.stage-agenda .primary { background: var(--accent); color: var(--on-accent); }
+.stage-agenda small { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+:root[data-preview="tile"] .stage-agenda { padding: 12px; }
+.stage-agenda header { font-weight:750; font-size:19px; letter-spacing:-.04em; margin-bottom:6px; }
+.stage-agenda button { background:none; border-radius:0; display:flex; align-items:center; width:100%; padding-inline:0; border-top:1px solid var(--line); }
+.stage-agenda button::after { content:"+"; margin-left:auto; font-size:17px; transition:transform var(--motion-glide); }
+.stage-agenda time { font-weight:400; color:var(--muted); width:55px; text-align:left; }
+.stage-agenda button[aria-expanded=true]::after { transform:rotate(135deg); }
+.stage-agenda button[aria-expanded=true] time { color:color-mix(in srgb,var(--accent),var(--ink) 40%); }
+.stage-agenda > div { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows var(--motion-glide) var(--ease-glide),opacity var(--motion-medium); }
+.stage-agenda p { overflow:hidden; margin:0 0 0 55px; font-size:12px; line-height:2; color:var(--muted); }
+.stage-agenda button[aria-expanded=true] + div { grid-template-rows:1fr; opacity:1; }
+:root[data-preview=tile] .stage-agenda button { padding-block:1px; }
+:root[data-preview=tile] .stage-agenda header { font-size:15px; }

@@ -1,0 +1,24 @@
+{
+  "id": "stage-ticket",
+  "name": "Flip ticket",
+  "category": "Display",
+  "variantOf": "card",
+  "tags": [
+    "stage-motion",
+    "motion",
+    "brand-book",
+    "pass",
+    "ticket",
+    "rotate"
+  ],
+  "description": "Turn over the pass for the seat assignment and entry details.",
+  "use": "Reveal secondary details on a booking confirmation or event pass.",
+  "height": 246,
+  "author": "OpenAI Codex",
+  "tuning": {
+    "accent": "#e8173f",
+    "surface": "#111113",
+    "speed": 100,
+    "spacing": 100
+  }
+}

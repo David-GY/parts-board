@@ -23,7 +23,7 @@
   const languageNames = { html: 'HTML', css: 'CSS', js: 'JavaScript' };
   const collectionLabels = {
     all: 'All elements', favorites: 'Favorites', edited: 'Edited elements', variants: 'Variants', motion: 'With motion',
-    upstream: 'Upstream elements',
+    stage: 'Stage & Motion', upstream: 'Upstream elements',
   };
   const { state: initialState, readable } = read();
 
@@ -79,6 +79,7 @@
       if (collection === 'edited' && !Object.hasOwn(state.overrides, entry.id)) return false;
       if (collection === 'variants' && !entry.variantOf) return false;
       if (collection === 'motion' && !entry.tags.includes('motion')) return false;
+      if (collection === 'stage' && !entry.tags.includes('stage-motion')) return false;
       if (collection === 'upstream' && !entry.upstream) return false;
       if (Object.hasOwn(categories, collection) && entry.category !== collection) return false;
       if (tag && !entry.tags.includes(tag)) return false;
@@ -143,6 +144,7 @@
       navItem('all', 'All elements', 'grid', all.length) +
       navItem('variants', 'Variants', 'variants', all.filter((entry) => entry.variantOf).length) +
       navItem('motion', 'With motion', 'motion', all.filter((entry) => entry.tags.includes('motion')).length) +
+      navItem('stage', 'Stage & Motion', 'play', all.filter(entry => entry.tags.includes('stage-motion')).length) +
       navItem('upstream', 'Upstream elements', 'archive', all.filter((entry) => entry.upstream).length) +
       navItem('favorites', 'Favorites', 'star', all.filter(({ id }) => favorites.has(id)).length) +
       navItem('edited', 'Edited elements', 'pencil', all.filter(({ id }) => Object.hasOwn(state.overrides, id)).length);
@@ -211,6 +213,14 @@
     const tileSelector = focused?.matches('.tile-star') ? '.tile-star' : '.tile-select';
     const focusCollection = focused?.dataset.collection;
     const all = elements(state);
+    const stage = collection === 'stage';
+    canvas.classList.toggle('stage', stage);
+    byId('stage-sources').hidden = !stage;
+    const source = ['designbookmark', 'brand-book'].includes(tagFilter.value) ? tagFilter.value : '';
+    const moveSource = moveSelection('#stage-sources [aria-pressed="true"]');
+    byId('stage-sources').querySelectorAll('button').forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset.source === source)));
+    moveSource();
     renderNav(all);
     refreshTags(all);
     const results = filterResults(all);
@@ -346,6 +356,9 @@
 
   function setCollection(id) {
     comparison.close();
+    if (id === 'stage' || (collection === 'stage' && ['designbookmark', 'brand-book'].includes(tagFilter.value))) {
+      tagFilter.value = '';
+    }
     collection = id;
     sidebar.classList.remove('open');
     byId('toggle-nav').setAttribute('aria-expanded', 'false');
@@ -507,7 +520,10 @@
   });
 
   comparisonToggle.addEventListener('click', () => {
-    if (comparisonRoot.hidden) comparison.open();
+    if (comparisonRoot.hidden) {
+      const choices = filterResults(elements(state));
+      comparison.open(collection === 'stage' && choices.length ? [selectedId, choices.find(item => item.id !== selectedId)?.id || selectedId] : []);
+    }
     else comparison.close();
   });
 
@@ -730,6 +746,12 @@
     }
     renderBoard();
   });
+  byId('stage-sources').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    tagFilter.value = button.dataset.source;
+    renderBoard();
+  });
   tagFilter.addEventListener('change', () => {
     byId('filter-menu').open = false;
     byId('filter-menu').querySelector('summary').focus();
@@ -820,6 +842,12 @@
   byId('search-key').textContent = /Mac|iPhone|iPad/i.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
   fields.category.replaceChildren(...Object.keys(categories).map((category) => new Option(category, category)));
   function followLink() {
+    if (location.hash === '#stage-motion') {
+      search.value = '';
+      tagFilter.value = '';
+      setCollection('stage');
+      return true;
+    }
     const id = new URLSearchParams(location.hash.slice(1)).get('component');
     if (!id || !published.has(id) || !elements(state).some(entry => entry.id === id)) return false;
     showElement(id);

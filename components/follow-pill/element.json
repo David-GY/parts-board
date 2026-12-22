@@ -1,0 +1,23 @@
+{
+  "id": "follow-pill",
+  "name": "Follow pill",
+  "category": "Actions",
+  "variantOf": "button",
+  "tags": [
+    "stage-motion",
+    "motion",
+    "designbookmark",
+    "social",
+    "toggle"
+  ],
+  "description": "Toggle a profile follow state with a sliding checkmark.",
+  "use": "Use for a follow or subscription preference. Connect the local state to your own account service.",
+  "height": 160,
+  "author": "OpenAI Codex",
+  "tuning": {
+    "accent": "#ffba78",
+    "surface": "#202022",
+    "speed": 100,
+    "spacing": 100
+  }
+}

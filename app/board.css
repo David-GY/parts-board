@@ -373,3 +373,26 @@ dialog::backdrop { background: #27244368; }
 #reel-filter { margin-top: 12px; }
 #reel-filter[hidden] { display: none; }
 .reel-card a { display: block; margin-top: 8px; }
+
+/* A dark preview area keeps the stage lighting visible against the board. */
+.canvas.stage { background: #0c0c0e; color: #faf9f6; }
+.stage .tiles:not(.list) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); }
+.stage .tile { background: #19191c; border-color: #303036; border-radius: 16px; }
+.stage .tile:hover { border-color: #777780; }
+.stage .tile.selected { border-color: #ff5165; box-shadow: 0 0 0 1px #ff5165; }
+.stage .tile-preview { background: #141416; border-color: #303036; border-radius: 15px 15px 0 0; }
+.stage .tiles:not(.list) .tile-preview { height: 178px; }
+.stage .tile-info { padding-inline: 15px; }
+.stage .category-label, .stage .grip, .stage .empty-board p { color: #c6c5cc; }
+.stage .tile-variant { background: #323238; color: #e2e2e9; }
+#stage-sources { isolation: isolate; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+#stage-sources button { position: relative; border: none; border-radius: 24px; padding: 7px 13px; font-size: 12px; font-weight: 600; background: transparent; color: #cdccd1; transition: background var(--motion-short), color var(--motion-short); }
+#stage-sources button[aria-pressed="true"] { color: #131315; }
+#stage-sources button::before, #stage-sources button[aria-pressed="true"]::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: #202023; z-index: -2;
+}
+#stage-sources button[aria-pressed="true"]::after {
+  background: #faf9f6; z-index: -1; transform-origin: left center;
+}
+#stage-sources button:focus-visible, .stage .tile-select:focus-visible { outline-color: #ff6074; }
+@media (max-width: 430px) { #stage-sources button { padding-inline: 9px; } }

@@ -1,0 +1,34 @@
+.ticket-counter {
+  --unit: var(--spacing-scale, 1);
+  --sweep: calc(var(--motion-glide) * 1.65);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  padding: calc(16px * var(--unit));
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+.ticket-counter button {
+  color: inherit;
+  background: var(--wash);
+  border: 0;
+  border-radius: 50px;
+  padding: calc(8px * var(--unit)) 13px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: transform var(--motion-short), background-color var(--motion-medium);
+}
+.ticket-counter button:active:not(:disabled) { transform: scale(.95); }
+.ticket-counter button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.ticket-counter .primary { background: var(--accent); color: var(--on-accent); }
+.ticket-counter small { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+:root[data-preview="tile"] .ticket-counter { padding: 12px; }
+.ticket-counter header,.ticket-counter .stepper { display:flex; justify-content:space-between; align-items:center; font-weight:650; }
+.ticket-counter .stepper { margin-top:calc(12px * var(--unit)); }
+.ticket-counter button { font-size:24px; padding:0; width:42px; height:42px; }
+.ticket-counter button:disabled { opacity:.4; }
+.ticket-counter .wheel { font-size:44px; height:1.2em; line-height:1.2; text-align:center; overflow:hidden; font-variant-numeric:tabular-nums; }
+.ticket-counter .wheel div { transition:transform var(--motion-glide) cubic-bezier(.22,1.2,.36,1); }
+.ticket-counter output { position:absolute; clip-path:inset(50%); }
+:root[data-preview=tile] .ticket-counter .stepper { margin-top:4px; }

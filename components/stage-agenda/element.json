@@ -1,0 +1,23 @@
+{
+  "id": "stage-agenda",
+  "name": "Stage agenda",
+  "category": "Display",
+  "variantOf": "accordion",
+  "tags": [
+    "stage-motion",
+    "motion",
+    "brand-book",
+    "schedule",
+    "disclosure"
+  ],
+  "description": "Expand a session to see its room and speaker.",
+  "use": "Present a compact, single-track event schedule.",
+  "height": 290,
+  "author": "OpenAI Codex",
+  "tuning": {
+    "accent": "#e8173f",
+    "surface": "#111113",
+    "speed": 100,
+    "spacing": 100
+  }
+}
